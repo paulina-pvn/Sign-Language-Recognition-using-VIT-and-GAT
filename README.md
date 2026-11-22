@@ -109,9 +109,10 @@ python preprocessing/extract_keypoints.py
 ```bash
 python preprocessing/cache_frames.py
 ```
-🔹 4. Train Model
+🔹 4. Create a held-out split and train
 ```bash
-python -m training.train
+python -m training.create_split --frame-dir dataset/WLASL/frame_cache --output dataset/WLASL/split.json
+python -m training.train --split-manifest dataset/WLASL/split.json
 ```
 🔹 5. Run Application
 ```bash
@@ -120,6 +121,25 @@ Live Camera prediction:
 python -m inference.predict_live
 ```
 ---
+
+## Reproducing WLASL training and adapting to LSF
+
+The video files and WLASL metadata are not included in this repository. Place the WLASL videos and `WLASL_v0.3.json` under `dataset/WLASL/` as required by `preprocessing/select_wlasl100.py`. Run the preprocessing scripts in order (select videos, extract frames, extract MediaPipe keypoints, cache frames), then create a split manifest and train. The split is made by whole video, never by frames. The training script reports held-out accuracy and saves the best checkpoint with its label list.
+
+To adapt the learned WLASL feature weights, first preprocess the local DTW video folders into the same `frame_cache/<label>/<video-id>.pt` and `keypoints/<label>/<video-id>.npy` layout. User-uploaded videos are excluded. Then create a separate LSF split manifest and fine-tune:
+
+```bash
+python preprocessing/prepare_lsf.py
+python -m training.create_split --frame-dir dataset/LSF/frame_cache --output dataset/LSF/split.json
+python -m training.train --frame-dir dataset/LSF/frame_cache --keypoint-dir dataset/LSF/keypoints --split-manifest dataset/LSF/split.json --init-checkpoint weights/best_model.pth --output weights/lsf_model.pth
+```
+
+The split tool keeps at least one training clip per class. Classes with only one clip are reported because they cannot have an independent test example. With the current small LSF collection, held-out accuracy will have high uncertainty; add multiple independently recorded clips per sign (and, ideally, different signers) before drawing conclusions.
+
+The WLASL checkpoint initializes compatible ViT/GAT weights; the LSF classifier is newly initialized because its output labels differ. The ViT image backbone itself uses ImageNet-pretrained `timm` weights (`pretrained=True`), and is frozen by the existing model. Thus this is transfer learning from the WLASL-trained fusion model plus the ImageNet ViT backbone, not full fine-tuning of every ViT layer.
+
+---
+
 ## 📦 Project Structure
 ```bash
 Sign-Language-Recognition/

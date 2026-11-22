@@ -1,4 +1,5 @@
 import os
+import json
 import torch
 import numpy as np
 from torch.utils.data import Dataset
@@ -6,12 +7,30 @@ from torch.utils.data import Dataset
 
 class WLASLDataset(Dataset):
 
-    def __init__(self, frame_dir, keypoint_dir):
+    def __init__(self, frame_dir, keypoint_dir, manifest=None, split=None, labels=None):
 
         self.frame_dir = frame_dir
         self.keypoint_dir = keypoint_dir
 
-        self.labels = sorted(os.listdir(frame_dir))
+        if manifest:
+            with open(manifest, encoding="utf-8") as handle:
+                split_data = json.load(handle)
+            self.labels = labels or split_data["labels"]
+            selected = split_data[split] if split else split_data["samples"]
+            self.samples = []
+            for item in selected:
+                label_idx = self.labels.index(item["label"])
+                frame_path = os.path.join(frame_dir, item["label"], item["video_id"] + ".pt")
+                kp_path = os.path.join(keypoint_dir, item["label"], item["video_id"] + ".npy")
+                if os.path.isfile(frame_path) and os.path.isfile(kp_path):
+                    self.samples.append((frame_path, kp_path, label_idx))
+            print(f"Loaded {len(self.samples)} {split or ''} samples from manifest")
+            return
+
+        self.labels = sorted(
+            name for name in os.listdir(frame_dir)
+            if os.path.isdir(os.path.join(frame_dir, name))
+        )
         self.samples = []
 
         for label_idx, label in enumerate(self.labels):
@@ -48,7 +67,7 @@ class WLASLDataset(Dataset):
         frame_path, kp_path, label = self.samples[idx]
 
         # -------- LOAD CACHED FRAMES --------
-        frames = torch.load(frame_path)
+        frames = torch.load(frame_path, map_location="cpu", weights_only=True)
 
         num_frames = frames.shape[0]
         target_frames = 8
