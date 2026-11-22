@@ -1,62 +1,49 @@
+"""Extract hand keypoints with the MediaPipe Tasks API used by the DTW repo."""
+import sys
+from pathlib import Path
+
 import cv2
-import mediapipe as mp
 import numpy as np
-import os
 from tqdm import tqdm
 
-FRAME_DIR = "dataset/WLASL/frames"
-KEYPOINT_DIR = "dataset/WLASL/keypoints"
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parent
+DTW_REPO = PROJECT.parent / "Sign-Language-Recognition--MediaPipe-DTW"
+sys.path.insert(0, str(DTW_REPO))
 
-mp_hands = mp.solutions.hands.Hands(
-    static_image_mode=True,
-    max_num_hands=1
-)
+from utils.mediapipe_utils import create_hand_landmarker, mediapipe_detection
 
-os.makedirs(KEYPOINT_DIR, exist_ok=True)
 
-for label in os.listdir(FRAME_DIR):
-
-    label_path = os.path.join(FRAME_DIR, label)
-
-    for video in os.listdir(label_path):
-
-        video_path = os.path.join(label_path, video)
-
-        save_path = os.path.join(KEYPOINT_DIR, label)
-
-        os.makedirs(save_path, exist_ok=True)
-
-        keypoints = []
-
-        for img in sorted(os.listdir(video_path)):
-
-            img_path = os.path.join(video_path, img)
-
-            frame = cv2.imread(img_path)
-
-            frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-
-            results = mp_hands.process(frame)
-
-            if results.multi_hand_landmarks:
-
-                hand = results.multi_hand_landmarks[0]
-
+def main():
+    frame_root = PROJECT / "dataset/WLASL/frames"
+    keypoint_root = PROJECT / "dataset/WLASL/keypoints"
+    folders = sorted(p for p in frame_root.iterdir() if p.is_dir())
+    timestamp_ms = 0
+    with create_hand_landmarker() as landmarker:
+        for label_path in folders:
+            for video_path in tqdm(sorted(p for p in label_path.iterdir() if p.is_dir()), desc=label_path.name):
+                output = keypoint_root / label_path.name / f"{video_path.name}.npy"
+                if output.exists():
+                    continue
                 points = []
+                images = sorted(video_path.glob("*.jpg"), key=lambda p: int(p.stem))
+                for index, image_path in enumerate(images):
+                    frame = cv2.imread(str(image_path))
+                    if frame is None:
+                        points.append(np.zeros((21, 3), dtype=np.float32))
+                        continue
+                    _, result = mediapipe_detection(frame, landmarker, timestamp_ms)
+                    timestamp_ms += 40
+                    hand = result.left_hand_landmarks or result.right_hand_landmarks
+                    if hand:
+                        points.append(np.asarray([[lm.x, lm.y, lm.z] for lm in hand.landmark], dtype=np.float32))
+                    else:
+                        points.append(np.zeros((21, 3), dtype=np.float32))
+                if points:
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    np.save(output, np.stack(points))
+    print("Keypoint extraction complete.")
 
-                for lm in hand.landmark:
-                    points.append([lm.x, lm.y, lm.z])
 
-                keypoints.append(points)
-
-            else:
-                keypoints.append(np.zeros((21,3)))
-
-        keypoints = np.array(keypoints)
-
-        np.save(
-            os.path.join(save_path, video + ".npy"),
-            keypoints
-        )
-
-print("Keypoint extraction complete.")
+if __name__ == "__main__":
+    main()

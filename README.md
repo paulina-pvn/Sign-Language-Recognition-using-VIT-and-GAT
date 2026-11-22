@@ -124,7 +124,14 @@ python -m inference.predict_live
 
 ## Reproducing WLASL training and adapting to LSF
 
-The video files and WLASL metadata are not included in this repository. Place the WLASL videos and `WLASL_v0.3.json` under `dataset/WLASL/` as required by `preprocessing/select_wlasl100.py`. Run the preprocessing scripts in order (select videos, extract frames, extract MediaPipe keypoints, cache frames), then create a split manifest and train. The split is made by whole video, never by frames. The training script reports held-out accuracy and saves the best checkpoint with its label list.
+The video files and WLASL metadata are not included in this repository. Read and accept the WLASL data agreement before downloading. Place `WLASL_v0.3.json` in `dataset/WLASL/`, then inspect the planned subset before downloading. The default is the 20 most frequent glosses; pass `--num-classes 100` to request WLASL100.
+
+```bash
+python preprocessing/download_wlasl_subset.py --plan-only
+python preprocessing/download_wlasl_subset.py
+```
+
+Downloads go to `dataset/WLASL/raw_videos/`. **The downloader currently fetches the source videos; it does not yet trim them to the annotated sign intervals.** Do not proceed to frame extraction/training until each downloaded source has been converted to the annotated sign clip under `dataset/WLASL/wlasl100/<gloss>/`. Then run frame extraction, keypoint extraction and caching in order. The split is made by whole video, never by frames.
 
 To adapt the learned WLASL feature weights, first preprocess the local DTW video folders into the same `frame_cache/<label>/<video-id>.pt` and `keypoints/<label>/<video-id>.npy` layout. User-uploaded videos are excluded. Then create a separate LSF split manifest and fine-tune:
 
