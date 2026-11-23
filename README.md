@@ -124,14 +124,20 @@ python -m inference.predict_live
 
 ## Reproducing WLASL training and adapting to LSF
 
-The video files and WLASL metadata are not included in this repository. Read and accept the WLASL data agreement before downloading. Place `WLASL_v0.3.json` in `dataset/WLASL/`, then inspect the planned subset before downloading. The default is the 20 most frequent glosses; pass `--num-classes 100` to request WLASL100.
+The video files and WLASL metadata are not included in this repository. Read and accept the WLASL data agreement before downloading. Place `WLASL_v0.3.json` in `dataset/WLASL/`, then inspect the planned subset before downloading. These steps use the 20 most frequent glosses as a manageable WLASL pilot (not a full WLASL100 reproduction).
 
 ```bash
 python preprocessing/download_wlasl_subset.py --plan-only
-python preprocessing/download_wlasl_subset.py
+python preprocessing/download_wlasl_subset.py --num-classes 20
+python preprocessing/trim_wlasl_subset.py --num-classes 20 --output-dir dataset/WLASL/wlasl20
+python preprocessing/extract_frames.py --video-dir dataset/WLASL/wlasl20 --frame-dir dataset/WLASL/frames20
+python preprocessing/extract_keypoints.py --frame-dir dataset/WLASL/frames20 --keypoint-dir dataset/WLASL/keypoints20
+python preprocessing/cache_frames.py --frame-dir dataset/WLASL/frames20 --cache-dir dataset/WLASL/frame_cache20
+python -m training.create_split --frame-dir dataset/WLASL/frame_cache20 --output dataset/WLASL/wlasl20_split.json
+python -m training.train --frame-dir dataset/WLASL/frame_cache20 --keypoint-dir dataset/WLASL/keypoints20 --split-manifest dataset/WLASL/wlasl20_split.json --output weights/wlasl20.pth
 ```
 
-Downloads go to `dataset/WLASL/raw_videos/`. **The downloader currently fetches the source videos; it does not yet trim them to the annotated sign intervals.** Do not proceed to frame extraction/training until each downloaded source has been converted to the annotated sign clip under `dataset/WLASL/wlasl100/<gloss>/`. Then run frame extraction, keypoint extraction and caching in order. The split is made by whole video, never by frames.
+Downloads go to `dataset/WLASL/raw_videos/`. The downloader skips existing files, so it can be rerun to continue after interruptions. Some metadata URLs are dead or blocked; unavailable videos are skipped. The trim step applies WLASL's annotated intervals and saves each clip under its gloss. Frame extraction, keypoint extraction and caching use separate `*20` folders so the earlier WLASL5 smoke-test data cannot leak into this experiment. The split is made by whole video, never by frames. Monitor disk space between stages. Once the clips are trimmed and verified, raw source downloads can be removed to reclaim space; keep the trimmed clips and caches through training/evaluation.
 
 To adapt the learned WLASL feature weights, first preprocess the local DTW video folders into the same `frame_cache/<label>/<video-id>.pt` and `keypoints/<label>/<video-id>.npy` layout. User-uploaded videos are excluded. Then create a separate LSF split manifest and fine-tune:
 

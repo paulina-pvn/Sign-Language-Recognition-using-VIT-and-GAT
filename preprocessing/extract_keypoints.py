@@ -1,5 +1,6 @@
 """Extract hand keypoints with the MediaPipe Tasks API used by the DTW repo."""
 import sys
+import argparse
 from pathlib import Path
 
 import cv2
@@ -15,8 +16,12 @@ from utils.mediapipe_utils import create_hand_landmarker, mediapipe_detection
 
 
 def main():
-    frame_root = PROJECT / "dataset/WLASL/frames"
-    keypoint_root = PROJECT / "dataset/WLASL/keypoints"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--frame-dir", default="dataset/WLASL/frames")
+    parser.add_argument("--keypoint-dir", default="dataset/WLASL/keypoints")
+    args = parser.parse_args()
+    frame_root = Path(args.frame_dir)
+    keypoint_root = Path(args.keypoint_dir)
     folders = sorted(p for p in frame_root.iterdir() if p.is_dir())
     timestamp_ms = 0
     with create_hand_landmarker() as landmarker:
