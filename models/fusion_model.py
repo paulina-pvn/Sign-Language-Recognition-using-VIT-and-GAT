@@ -7,11 +7,11 @@ from models.gat_branch import GATBranch
 
 class SignLanguageModel(nn.Module):
 
-    def __init__(self, num_classes):
+    def __init__(self, num_classes, unfreeze_last_vit_blocks=1):
 
         super().__init__()
 
-        self.vit = ViTBranch()
+        self.vit = ViTBranch(unfreeze_last_blocks=unfreeze_last_vit_blocks)
         self.gat = GATBranch()
 
         self.gat_proj = nn.Linear(128, 512)

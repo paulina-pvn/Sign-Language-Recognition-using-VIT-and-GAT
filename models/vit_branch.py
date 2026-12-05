@@ -5,7 +5,7 @@ import timm
 
 class ViTBranch(nn.Module):
 
-    def __init__(self):
+    def __init__(self, unfreeze_last_blocks=1):
 
         super().__init__()
 
@@ -15,9 +15,21 @@ class ViTBranch(nn.Module):
             pretrained=True
         )
 
-        # Freeze backbone for faster training
+        # Start from ImageNet-pretrained features, then fine-tune only the
+        # requested final transformer blocks to limit overfitting and cost.
         for param in self.vit.parameters():
             param.requires_grad = False
+
+        blocks = list(self.vit.blocks)
+        unfreeze_last_blocks = max(0, min(int(unfreeze_last_blocks), len(blocks)))
+        for block in blocks[-unfreeze_last_blocks:] if unfreeze_last_blocks else []:
+            for param in block.parameters():
+                param.requires_grad = True
+        if unfreeze_last_blocks:
+            for param in self.vit.norm.parameters():
+                param.requires_grad = True
+
+        self.unfreeze_last_blocks = unfreeze_last_blocks
 
         # Remove classification head
         self.vit.reset_classifier(0)

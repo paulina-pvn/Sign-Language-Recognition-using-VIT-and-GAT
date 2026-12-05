@@ -15,16 +15,21 @@ from training.dataset_loader import WLASLDataset
 from models.fusion_model import SignLanguageModel
 
 
-def load_compatible_weights(model, checkpoint):
-    state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+def load_compatible_weights(model, checkpoint, labels, keep_classifier=False):
+    saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    saved_labels = saved.get("labels") if isinstance(saved, dict) else None
+    state = saved
     if "model_state_dict" in state:
         state = state["model_state_dict"]
+    if keep_classifier and saved_labels is not None and saved_labels != labels:
+        raise ValueError("Cannot keep the checkpoint classifier: its labels/order do not match the current dataset.")
     current = model.state_dict()
     compatible = {key: value for key, value in state.items()
                   if key in current and current[key].shape == value.shape
-                  and not key.startswith("classifier.")}
+                  and (keep_classifier or not key.startswith("classifier."))}
     model.load_state_dict(compatible, strict=False)
-    print(f"Loaded {len(compatible)} transferable tensors from {checkpoint}; new LSF classifier initialized.")
+    classifier_message = "checkpoint classifier retained" if keep_classifier else "classifier initialized for current labels"
+    print(f"Loaded {len(compatible)} transferable tensors from {checkpoint}; {classifier_message}.")
 
 
 def run_epoch(model, loader, optimizer, criterion, device, train):
@@ -53,10 +58,13 @@ def main():
     parser.add_argument("--keypoint-dir", default="dataset/WLASL/keypoints")
     parser.add_argument("--split-manifest", required=True)
     parser.add_argument("--init-checkpoint", help="Optional WLASL checkpoint for LSF fine-tuning")
+    parser.add_argument("--keep-classifier", action="store_true", help="Keep checkpoint classifier (only when labels and order match)")
     parser.add_argument("--output", default="weights/best_model.pth")
     parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
+    parser.add_argument("--backbone-learning-rate", type=float, help="Learning rate for unfrozen ViT blocks; defaults to 10%% of --learning-rate")
+    parser.add_argument("--unfreeze-last-vit-blocks", type=int, default=1, help="Number of final ViT transformer blocks to fine-tune")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -70,11 +78,34 @@ def main():
     val_loader = DataLoader(val_data, batch_size=args.batch_size, shuffle=False, num_workers=0)
     test_loader = DataLoader(test_data, batch_size=args.batch_size, shuffle=False, num_workers=0)
 
-    model = SignLanguageModel(len(train_data.labels)).to(device)
+    if args.unfreeze_last_vit_blocks < 0:
+        parser.error("--unfreeze-last-vit-blocks must be zero or greater")
+
+    model = SignLanguageModel(
+        len(train_data.labels),
+        unfreeze_last_vit_blocks=args.unfreeze_last_vit_blocks,
+    ).to(device)
     if args.init_checkpoint:
-        load_compatible_weights(model, args.init_checkpoint)
+        load_compatible_weights(model, args.init_checkpoint, train_data.labels, args.keep_classifier)
     criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
-    optimizer = optim.Adam((p for p in model.parameters() if p.requires_grad), lr=args.learning_rate)
+    backbone_params = [p for p in model.vit.vit.parameters() if p.requires_grad]
+    backbone_ids = {id(param) for param in backbone_params}
+    other_params = [p for p in model.parameters() if p.requires_grad and id(p) not in backbone_ids]
+    backbone_learning_rate = (
+        args.backbone_learning_rate
+        if args.backbone_learning_rate is not None
+        else args.learning_rate * 0.1
+    )
+    param_groups = []
+    if other_params:
+        param_groups.append({"params": other_params, "lr": args.learning_rate})
+    if backbone_params:
+        param_groups.append({"params": backbone_params, "lr": backbone_learning_rate})
+    optimizer = optim.Adam(param_groups)
+    print(
+        f"Fine-tuning last {model.vit.unfreeze_last_blocks} ViT block(s); "
+        f"other layers lr={args.learning_rate:g}, ViT lr={backbone_learning_rate:g}"
+    )
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
     best_accuracy = -1.0
     for epoch in range(args.epochs):
@@ -88,6 +119,9 @@ def main():
                 "labels": train_data.labels,
                 "validation_accuracy": val_accuracy,
                 "epoch": epoch + 1,
+                "unfreeze_last_vit_blocks": args.unfreeze_last_vit_blocks,
+                "learning_rate": args.learning_rate,
+                "backbone_learning_rate": backbone_learning_rate,
             }, args.output)
     best = torch.load(args.output, map_location=device, weights_only=True)
     model.load_state_dict(best["model_state_dict"])

@@ -134,7 +134,7 @@ python preprocessing/extract_frames.py --video-dir dataset/WLASL/wlasl20 --frame
 python preprocessing/extract_keypoints.py --frame-dir dataset/WLASL/frames20 --keypoint-dir dataset/WLASL/keypoints20
 python preprocessing/cache_frames.py --frame-dir dataset/WLASL/frames20 --cache-dir dataset/WLASL/frame_cache20
 python -m training.create_split --frame-dir dataset/WLASL/frame_cache20 --output dataset/WLASL/wlasl20_split.json
-python -m training.train --frame-dir dataset/WLASL/frame_cache20 --keypoint-dir dataset/WLASL/keypoints20 --split-manifest dataset/WLASL/wlasl20_split.json --output weights/wlasl20.pth
+python -m training.train --frame-dir dataset/WLASL/frame_cache20 --keypoint-dir dataset/WLASL/keypoints20 --split-manifest dataset/WLASL/wlasl20_split.json --epochs 25 --learning-rate 1e-4 --backbone-learning-rate 1e-5 --unfreeze-last-vit-blocks 1 --output weights/wlasl20.pth
 ```
 
 Downloads go to `dataset/WLASL/raw_videos/`. The downloader skips existing files, so it can be rerun to continue after interruptions. Some metadata URLs are dead or blocked; unavailable videos are skipped. The trim step applies WLASL's annotated intervals and saves each clip under its gloss. Frame extraction, keypoint extraction and caching use separate `*20` folders so the earlier WLASL5 smoke-test data cannot leak into this experiment. The split is made by whole video, never by frames. Monitor disk space between stages. Once the clips are trimmed and verified, raw source downloads can be removed to reclaim space; keep the trimmed clips and caches through training/evaluation.
@@ -144,12 +144,12 @@ To adapt the learned WLASL feature weights, first preprocess the local DTW video
 ```bash
 python preprocessing/prepare_lsf.py
 python -m training.create_split --frame-dir dataset/LSF/frame_cache --output dataset/LSF/split.json
-python -m training.train --frame-dir dataset/LSF/frame_cache --keypoint-dir dataset/LSF/keypoints --split-manifest dataset/LSF/split.json --init-checkpoint weights/best_model.pth --output weights/lsf_model.pth
+python -m training.train --frame-dir dataset/LSF/frame_cache --keypoint-dir dataset/LSF/keypoints --split-manifest dataset/LSF/split.json --init-checkpoint weights/wlasl20.pth --epochs 25 --learning-rate 1e-5 --backbone-learning-rate 1e-6 --unfreeze-last-vit-blocks 1 --output weights/lsf_model.pth
 ```
 
 The split tool keeps at least one training clip per class. Classes with only one clip are reported because they cannot have an independent test example. With the current small LSF collection, held-out accuracy will have high uncertainty; add multiple independently recorded clips per sign (and, ideally, different signers) before drawing conclusions.
 
-The WLASL checkpoint initializes compatible ViT/GAT weights; the LSF classifier is newly initialized because its output labels differ. The ViT image backbone itself uses ImageNet-pretrained `timm` weights (`pretrained=True`), and is frozen by the existing model. Thus this is transfer learning from the WLASL-trained fusion model plus the ImageNet ViT backbone, not full fine-tuning of every ViT layer.
+The WLASL checkpoint initializes compatible ViT/GAT weights; the LSF classifier is newly initialized because its output labels differ. The ViT image backbone starts from ImageNet-pretrained `timm` weights (`pretrained=True`). By default, the final ViT transformer block and final normalization layer are fine-tuned, using a learning rate one tenth that of the other layers. Increase `--unfreeze-last-vit-blocks` only if you have enough data and compute; full-backbone fine-tuning is likely to overfit this small LSF dataset.
 
 ---
 
