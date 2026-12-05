@@ -18,7 +18,11 @@ from utils.mediapipe_utils import create_hand_landmarker, mediapipe_detection
 
 FRAME_COUNT = 16
 VIDEO_TYPES = {".mp4", ".webm", ".mov"}
-TRANSFORM = transforms.Compose([transforms.Resize((224, 224)), transforms.ToTensor()])
+TRANSFORM = transforms.Compose([
+    transforms.Resize((224, 224)),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)),
+])
 
 
 def read_sampled_frames(path: Path):
