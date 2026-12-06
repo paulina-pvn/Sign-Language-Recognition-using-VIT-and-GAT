@@ -108,22 +108,32 @@ def main():
     )
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
     best_accuracy = -1.0
+    best_val_loss = float("inf")
     for epoch in range(args.epochs):
         train_loss, train_accuracy = run_epoch(model, train_loader, optimizer, criterion, device, True)
         val_loss, val_accuracy = run_epoch(model, val_loader, optimizer, criterion, device, False)
         print(f"Epoch {epoch+1}/{args.epochs} train loss={train_loss:.4f} acc={train_accuracy:.3f} | validation loss={val_loss:.4f} acc={val_accuracy:.3f}")
-        if val_accuracy > best_accuracy:
+        # Accuracy is coarse on a small validation set. If epochs tie on accuracy,
+        # prefer the model whose predicted probabilities fit the validation set better.
+        if val_accuracy > best_accuracy or (val_accuracy == best_accuracy and val_loss < best_val_loss):
             best_accuracy = val_accuracy
+            best_val_loss = val_loss
             torch.save({
                 "model_state_dict": model.state_dict(),
                 "labels": train_data.labels,
                 "validation_accuracy": val_accuracy,
+                "validation_loss": val_loss,
                 "epoch": epoch + 1,
                 "unfreeze_last_vit_blocks": args.unfreeze_last_vit_blocks,
                 "learning_rate": args.learning_rate,
                 "backbone_learning_rate": backbone_learning_rate,
             }, args.output)
     best = torch.load(args.output, map_location=device, weights_only=True)
+    print(
+        f"Selected checkpoint from epoch {best['epoch']} "
+        f"(validation acc={best['validation_accuracy']:.3f}, "
+        f"loss={best['validation_loss']:.4f})"
+    )
     model.load_state_dict(best["model_state_dict"])
     _, final_test_accuracy = run_epoch(model, test_loader, optimizer, criterion, device, False)
     print(f"Final untouched test accuracy: {final_test_accuracy:.3f}; checkpoint: {args.output}")
