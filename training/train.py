@@ -29,8 +29,8 @@ def load_compatible_weights(model, checkpoint, labels, keep_classifier=False):
         raise ValueError("Cannot keep the checkpoint classifier: its labels/order do not match the current dataset.")
     current = model.state_dict()
     compatible = {key: value for key, value in state.items()
-                  if key in current and current[key].shape == value.shape
-                  and (keep_classifier or not key.startswith("classifier."))}
+    if key in current and current[key].shape == value.shape
+    and (keep_classifier or not key.startswith("classifier."))}
     model.load_state_dict(compatible, strict=False)
     classifier_message = "checkpoint classifier retained" if keep_classifier else "classifier initialized for current labels"
     print(f"Loaded {len(compatible)} transferable tensors from {checkpoint}; {classifier_message}.")
@@ -69,12 +69,24 @@ def main():
         help="CSV path for per-epoch metrics (default: evaluation_results/training/<checkpoint>_metrics.csv)",
     )
     parser.add_argument("--epochs", type=int, default=25)
+    parser.add_argument(
+        "--early-stopping-patience",
+        type=int,
+        default=0,
+        help="Stop after this many epochs without improved validation loss; 0 disables early stopping",
+    )
+
+    parser.add_argument("--seed", type=int, default=42)
+    
+    # Training hyperparameters
+    
     parser.add_argument("--batch-size", type=int, default=4)
-    parser.add_argument("--seed", type=int, default=42, help="Seed for Python, NumPy, PyTorch, and training batch order")
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--backbone-learning-rate", type=float, help="Learning rate for unfrozen ViT blocks; defaults to 10%% of --learning-rate")
     parser.add_argument("--unfreeze-last-vit-blocks", type=int, default=1, help="Number of final ViT transformer blocks to fine-tune")
     args = parser.parse_args()
+    if args.early_stopping_patience < 0:
+        parser.error("--early-stopping-patience must be zero or greater")
 
     random.seed(args.seed)
     np.random.seed(args.seed)
@@ -139,6 +151,8 @@ def main():
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
     best_accuracy = -1.0
     best_val_loss = float("inf")
+    best_loss_for_stopping = float("inf")
+    epochs_without_loss_improvement = 0
     with metrics_path.open("w", newline="", encoding="utf-8") as metrics_file:
         metrics_writer = csv.writer(metrics_file)
         metrics_writer.writerow(["epoch", "train_loss", "train_accuracy", "validation_loss", "validation_accuracy"])
@@ -165,6 +179,20 @@ def main():
                     "backbone_learning_rate": backbone_learning_rate,
                     "seed": args.seed,
                 }, args.output)
+            if val_loss < best_loss_for_stopping:
+                best_loss_for_stopping = val_loss
+                epochs_without_loss_improvement = 0
+            else:
+                epochs_without_loss_improvement += 1
+                if (
+                    args.early_stopping_patience
+                    and epochs_without_loss_improvement >= args.early_stopping_patience
+                ):
+                    print(
+                        f"Early stopping after epoch {epoch + 1}: validation loss did not improve "
+                        f"for {args.early_stopping_patience} consecutive epochs."
+                    )
+                    break
     print(f"Per-epoch metrics saved to: {metrics_path}")
     best = torch.load(args.output, map_location=device, weights_only=True)
     print(

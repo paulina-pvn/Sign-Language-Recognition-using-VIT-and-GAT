@@ -1,0 +1,4253 @@
+{
+  "seed": 42,
+  "split_strategy": "official_wlasl",
+  "source_metadata": "dataset/WLASL/WLASL_v0.3.json",
+  "test_fraction_requested": 0.2,
+  "labels": [
+    "all",
+    "bed",
+    "before",
+    "black",
+    "blue",
+    "book",
+    "bowling",
+    "can",
+    "candy",
+    "chair",
+    "clothes",
+    "computer",
+    "cool",
+    "cousin",
+    "deaf",
+    "dog",
+    "drink",
+    "family",
+    "fine",
+    "finish",
+    "fish",
+    "go",
+    "graduate",
+    "hat",
+    "hearing",
+    "help",
+    "hot",
+    "kiss",
+    "language",
+    "later",
+    "like",
+    "man",
+    "many",
+    "mother",
+    "no",
+    "now",
+    "orange",
+    "shirt",
+    "study",
+    "table",
+    "tall",
+    "thanksgiving",
+    "thin",
+    "walk",
+    "what",
+    "white",
+    "who",
+    "woman",
+    "year",
+    "yes"
+  ],
+  "train": [
+    {
+      "label": "all",
+      "video_id": "01987"
+    },
+    {
+      "label": "all",
+      "video_id": "01988"
+    },
+    {
+      "label": "all",
+      "video_id": "01989"
+    },
+    {
+      "label": "all",
+      "video_id": "01990"
+    },
+    {
+      "label": "all",
+      "video_id": "01991"
+    },
+    {
+      "label": "all",
+      "video_id": "01992"
+    },
+    {
+      "label": "all",
+      "video_id": "01995"
+    },
+    {
+      "label": "all",
+      "video_id": "01998"
+    },
+    {
+      "label": "all",
+      "video_id": "02000"
+    },
+    {
+      "label": "all",
+      "video_id": "02002"
+    },
+    {
+      "label": "all",
+      "video_id": "02003"
+    },
+    {
+      "label": "all",
+      "video_id": "65043"
+    },
+    {
+      "label": "all",
+      "video_id": "67356"
+    },
+    {
+      "label": "all",
+      "video_id": "69206"
+    },
+    {
+      "label": "bed",
+      "video_id": "05629"
+    },
+    {
+      "label": "bed",
+      "video_id": "05630"
+    },
+    {
+      "label": "bed",
+      "video_id": "05631"
+    },
+    {
+      "label": "bed",
+      "video_id": "05632"
+    },
+    {
+      "label": "bed",
+      "video_id": "05633"
+    },
+    {
+      "label": "bed",
+      "video_id": "05634"
+    },
+    {
+      "label": "bed",
+      "video_id": "05635"
+    },
+    {
+      "label": "bed",
+      "video_id": "05636"
+    },
+    {
+      "label": "bed",
+      "video_id": "05637"
+    },
+    {
+      "label": "bed",
+      "video_id": "05638"
+    },
+    {
+      "label": "bed",
+      "video_id": "05641"
+    },
+    {
+      "label": "bed",
+      "video_id": "05642"
+    },
+    {
+      "label": "bed",
+      "video_id": "05644"
+    },
+    {
+      "label": "bed",
+      "video_id": "65161"
+    },
+    {
+      "label": "bed",
+      "video_id": "65162"
+    },
+    {
+      "label": "before",
+      "video_id": "05728"
+    },
+    {
+      "label": "before",
+      "video_id": "05729"
+    },
+    {
+      "label": "before",
+      "video_id": "05730"
+    },
+    {
+      "label": "before",
+      "video_id": "05731"
+    },
+    {
+      "label": "before",
+      "video_id": "05732"
+    },
+    {
+      "label": "before",
+      "video_id": "05733"
+    },
+    {
+      "label": "before",
+      "video_id": "05734"
+    },
+    {
+      "label": "before",
+      "video_id": "05740"
+    },
+    {
+      "label": "before",
+      "video_id": "05742"
+    },
+    {
+      "label": "before",
+      "video_id": "05743"
+    },
+    {
+      "label": "before",
+      "video_id": "05744"
+    },
+    {
+      "label": "before",
+      "video_id": "05747"
+    },
+    {
+      "label": "before",
+      "video_id": "05748"
+    },
+    {
+      "label": "before",
+      "video_id": "05749"
+    },
+    {
+      "label": "before",
+      "video_id": "65167"
+    },
+    {
+      "label": "before",
+      "video_id": "68007"
+    },
+    {
+      "label": "black",
+      "video_id": "06471"
+    },
+    {
+      "label": "black",
+      "video_id": "06472"
+    },
+    {
+      "label": "black",
+      "video_id": "06473"
+    },
+    {
+      "label": "black",
+      "video_id": "06474"
+    },
+    {
+      "label": "black",
+      "video_id": "06475"
+    },
+    {
+      "label": "black",
+      "video_id": "06477"
+    },
+    {
+      "label": "black",
+      "video_id": "06478"
+    },
+    {
+      "label": "black",
+      "video_id": "06480"
+    },
+    {
+      "label": "black",
+      "video_id": "06482"
+    },
+    {
+      "label": "black",
+      "video_id": "06484"
+    },
+    {
+      "label": "black",
+      "video_id": "06485"
+    },
+    {
+      "label": "black",
+      "video_id": "06486"
+    },
+    {
+      "label": "black",
+      "video_id": "65200"
+    },
+    {
+      "label": "black",
+      "video_id": "67414"
+    },
+    {
+      "label": "blue",
+      "video_id": "06832"
+    },
+    {
+      "label": "blue",
+      "video_id": "06833"
+    },
+    {
+      "label": "blue",
+      "video_id": "06834"
+    },
+    {
+      "label": "blue",
+      "video_id": "06835"
+    },
+    {
+      "label": "blue",
+      "video_id": "06836"
+    },
+    {
+      "label": "blue",
+      "video_id": "06837"
+    },
+    {
+      "label": "blue",
+      "video_id": "06838"
+    },
+    {
+      "label": "blue",
+      "video_id": "06839"
+    },
+    {
+      "label": "blue",
+      "video_id": "06840"
+    },
+    {
+      "label": "blue",
+      "video_id": "06841"
+    },
+    {
+      "label": "blue",
+      "video_id": "06842"
+    },
+    {
+      "label": "blue",
+      "video_id": "06844"
+    },
+    {
+      "label": "blue",
+      "video_id": "65216"
+    },
+    {
+      "label": "blue",
+      "video_id": "68010"
+    },
+    {
+      "label": "blue",
+      "video_id": "68274"
+    },
+    {
+      "label": "book",
+      "video_id": "07068"
+    },
+    {
+      "label": "book",
+      "video_id": "07069"
+    },
+    {
+      "label": "book",
+      "video_id": "07070"
+    },
+    {
+      "label": "book",
+      "video_id": "07071"
+    },
+    {
+      "label": "book",
+      "video_id": "07073"
+    },
+    {
+      "label": "book",
+      "video_id": "07074"
+    },
+    {
+      "label": "book",
+      "video_id": "07075"
+    },
+    {
+      "label": "book",
+      "video_id": "07076"
+    },
+    {
+      "label": "book",
+      "video_id": "07077"
+    },
+    {
+      "label": "book",
+      "video_id": "07078"
+    },
+    {
+      "label": "book",
+      "video_id": "07079"
+    },
+    {
+      "label": "book",
+      "video_id": "07080"
+    },
+    {
+      "label": "book",
+      "video_id": "07081"
+    },
+    {
+      "label": "book",
+      "video_id": "07082"
+    },
+    {
+      "label": "book",
+      "video_id": "07084"
+    },
+    {
+      "label": "book",
+      "video_id": "07085"
+    },
+    {
+      "label": "book",
+      "video_id": "07086"
+    },
+    {
+      "label": "book",
+      "video_id": "07087"
+    },
+    {
+      "label": "book",
+      "video_id": "07088"
+    },
+    {
+      "label": "book",
+      "video_id": "07089"
+    },
+    {
+      "label": "book",
+      "video_id": "07090"
+    },
+    {
+      "label": "book",
+      "video_id": "07091"
+    },
+    {
+      "label": "book",
+      "video_id": "07097"
+    },
+    {
+      "label": "book",
+      "video_id": "65225"
+    },
+    {
+      "label": "book",
+      "video_id": "67424"
+    },
+    {
+      "label": "book",
+      "video_id": "68011"
+    },
+    {
+      "label": "book",
+      "video_id": "68012"
+    },
+    {
+      "label": "book",
+      "video_id": "68208"
+    },
+    {
+      "label": "book",
+      "video_id": "69241"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07389"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07390"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07391"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07392"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07393"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07394"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07395"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07396"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07397"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07399"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07401"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07402"
+    },
+    {
+      "label": "bowling",
+      "video_id": "65241"
+    },
+    {
+      "label": "bowling",
+      "video_id": "65242"
+    },
+    {
+      "label": "bowling",
+      "video_id": "67431"
+    },
+    {
+      "label": "can",
+      "video_id": "08935"
+    },
+    {
+      "label": "can",
+      "video_id": "08936"
+    },
+    {
+      "label": "can",
+      "video_id": "08937"
+    },
+    {
+      "label": "can",
+      "video_id": "08938"
+    },
+    {
+      "label": "can",
+      "video_id": "08939"
+    },
+    {
+      "label": "can",
+      "video_id": "08942"
+    },
+    {
+      "label": "can",
+      "video_id": "08944"
+    },
+    {
+      "label": "can",
+      "video_id": "08946"
+    },
+    {
+      "label": "can",
+      "video_id": "08948"
+    },
+    {
+      "label": "can",
+      "video_id": "08949"
+    },
+    {
+      "label": "can",
+      "video_id": "08950"
+    },
+    {
+      "label": "can",
+      "video_id": "08951"
+    },
+    {
+      "label": "can",
+      "video_id": "08952"
+    },
+    {
+      "label": "can",
+      "video_id": "08953"
+    },
+    {
+      "label": "can",
+      "video_id": "08955"
+    },
+    {
+      "label": "candy",
+      "video_id": "08916"
+    },
+    {
+      "label": "candy",
+      "video_id": "08917"
+    },
+    {
+      "label": "candy",
+      "video_id": "08919"
+    },
+    {
+      "label": "candy",
+      "video_id": "08920"
+    },
+    {
+      "label": "candy",
+      "video_id": "08921"
+    },
+    {
+      "label": "candy",
+      "video_id": "08923"
+    },
+    {
+      "label": "candy",
+      "video_id": "08924"
+    },
+    {
+      "label": "candy",
+      "video_id": "08926"
+    },
+    {
+      "label": "candy",
+      "video_id": "08927"
+    },
+    {
+      "label": "candy",
+      "video_id": "08928"
+    },
+    {
+      "label": "candy",
+      "video_id": "65298"
+    },
+    {
+      "label": "candy",
+      "video_id": "65299"
+    },
+    {
+      "label": "candy",
+      "video_id": "67470"
+    },
+    {
+      "label": "candy",
+      "video_id": "68018"
+    },
+    {
+      "label": "candy",
+      "video_id": "68790"
+    },
+    {
+      "label": "chair",
+      "video_id": "09848"
+    },
+    {
+      "label": "chair",
+      "video_id": "09849"
+    },
+    {
+      "label": "chair",
+      "video_id": "09850"
+    },
+    {
+      "label": "chair",
+      "video_id": "09853"
+    },
+    {
+      "label": "chair",
+      "video_id": "09856"
+    },
+    {
+      "label": "chair",
+      "video_id": "09857"
+    },
+    {
+      "label": "chair",
+      "video_id": "09858"
+    },
+    {
+      "label": "chair",
+      "video_id": "09859"
+    },
+    {
+      "label": "chair",
+      "video_id": "09860"
+    },
+    {
+      "label": "chair",
+      "video_id": "09861"
+    },
+    {
+      "label": "chair",
+      "video_id": "09863"
+    },
+    {
+      "label": "chair",
+      "video_id": "09865"
+    },
+    {
+      "label": "chair",
+      "video_id": "09866"
+    },
+    {
+      "label": "chair",
+      "video_id": "09869"
+    },
+    {
+      "label": "chair",
+      "video_id": "65328"
+    },
+    {
+      "label": "chair",
+      "video_id": "68019"
+    },
+    {
+      "label": "chair",
+      "video_id": "68580"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11309"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11310"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11312"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11313"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11316"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11317"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11320"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11321"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11322"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11323"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11324"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11326"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11327"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11328"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11329"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11330"
+    },
+    {
+      "label": "clothes",
+      "video_id": "68024"
+    },
+    {
+      "label": "clothes",
+      "video_id": "68870"
+    },
+    {
+      "label": "computer",
+      "video_id": "12311"
+    },
+    {
+      "label": "computer",
+      "video_id": "12313"
+    },
+    {
+      "label": "computer",
+      "video_id": "12314"
+    },
+    {
+      "label": "computer",
+      "video_id": "12316"
+    },
+    {
+      "label": "computer",
+      "video_id": "12317"
+    },
+    {
+      "label": "computer",
+      "video_id": "12318"
+    },
+    {
+      "label": "computer",
+      "video_id": "12319"
+    },
+    {
+      "label": "computer",
+      "video_id": "12321"
+    },
+    {
+      "label": "computer",
+      "video_id": "12322"
+    },
+    {
+      "label": "computer",
+      "video_id": "12323"
+    },
+    {
+      "label": "computer",
+      "video_id": "12324"
+    },
+    {
+      "label": "computer",
+      "video_id": "12327"
+    },
+    {
+      "label": "computer",
+      "video_id": "12328"
+    },
+    {
+      "label": "computer",
+      "video_id": "12329"
+    },
+    {
+      "label": "computer",
+      "video_id": "12330"
+    },
+    {
+      "label": "computer",
+      "video_id": "12331"
+    },
+    {
+      "label": "computer",
+      "video_id": "12337"
+    },
+    {
+      "label": "computer",
+      "video_id": "12338"
+    },
+    {
+      "label": "computer",
+      "video_id": "68028"
+    },
+    {
+      "label": "computer",
+      "video_id": "69054"
+    },
+    {
+      "label": "cool",
+      "video_id": "13199"
+    },
+    {
+      "label": "cool",
+      "video_id": "13200"
+    },
+    {
+      "label": "cool",
+      "video_id": "13201"
+    },
+    {
+      "label": "cool",
+      "video_id": "13202"
+    },
+    {
+      "label": "cool",
+      "video_id": "13205"
+    },
+    {
+      "label": "cool",
+      "video_id": "13206"
+    },
+    {
+      "label": "cool",
+      "video_id": "13208"
+    },
+    {
+      "label": "cool",
+      "video_id": "13209"
+    },
+    {
+      "label": "cool",
+      "video_id": "13213"
+    },
+    {
+      "label": "cool",
+      "video_id": "13214"
+    },
+    {
+      "label": "cool",
+      "video_id": "13216"
+    },
+    {
+      "label": "cool",
+      "video_id": "13217"
+    },
+    {
+      "label": "cool",
+      "video_id": "65403"
+    },
+    {
+      "label": "cool",
+      "video_id": "69281"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13630"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13631"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13632"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13636"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13637"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13638"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13640"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13642"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13643"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13644"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13645"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13646"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13647"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13648"
+    },
+    {
+      "label": "cousin",
+      "video_id": "68592"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14882"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14884"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14885"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14886"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14889"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14893"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14894"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14895"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14896"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14898"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14899"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14900"
+    },
+    {
+      "label": "deaf",
+      "video_id": "65445"
+    },
+    {
+      "label": "deaf",
+      "video_id": "68033"
+    },
+    {
+      "label": "dog",
+      "video_id": "17084"
+    },
+    {
+      "label": "dog",
+      "video_id": "17085"
+    },
+    {
+      "label": "dog",
+      "video_id": "17086"
+    },
+    {
+      "label": "dog",
+      "video_id": "17087"
+    },
+    {
+      "label": "dog",
+      "video_id": "17088"
+    },
+    {
+      "label": "dog",
+      "video_id": "17090"
+    },
+    {
+      "label": "dog",
+      "video_id": "17091"
+    },
+    {
+      "label": "dog",
+      "video_id": "17092"
+    },
+    {
+      "label": "dog",
+      "video_id": "17093"
+    },
+    {
+      "label": "dog",
+      "video_id": "17095"
+    },
+    {
+      "label": "dog",
+      "video_id": "65507"
+    },
+    {
+      "label": "dog",
+      "video_id": "68632"
+    },
+    {
+      "label": "dog",
+      "video_id": "69298"
+    },
+    {
+      "label": "drink",
+      "video_id": "17709"
+    },
+    {
+      "label": "drink",
+      "video_id": "17710"
+    },
+    {
+      "label": "drink",
+      "video_id": "17711"
+    },
+    {
+      "label": "drink",
+      "video_id": "17712"
+    },
+    {
+      "label": "drink",
+      "video_id": "17714"
+    },
+    {
+      "label": "drink",
+      "video_id": "17715"
+    },
+    {
+      "label": "drink",
+      "video_id": "17717"
+    },
+    {
+      "label": "drink",
+      "video_id": "17719"
+    },
+    {
+      "label": "drink",
+      "video_id": "17720"
+    },
+    {
+      "label": "drink",
+      "video_id": "17721"
+    },
+    {
+      "label": "drink",
+      "video_id": "17722"
+    },
+    {
+      "label": "drink",
+      "video_id": "17723"
+    },
+    {
+      "label": "drink",
+      "video_id": "17725"
+    },
+    {
+      "label": "drink",
+      "video_id": "17726"
+    },
+    {
+      "label": "drink",
+      "video_id": "17727"
+    },
+    {
+      "label": "drink",
+      "video_id": "17728"
+    },
+    {
+      "label": "drink",
+      "video_id": "17729"
+    },
+    {
+      "label": "drink",
+      "video_id": "17731"
+    },
+    {
+      "label": "drink",
+      "video_id": "17732"
+    },
+    {
+      "label": "drink",
+      "video_id": "17733"
+    },
+    {
+      "label": "drink",
+      "video_id": "65539"
+    },
+    {
+      "label": "drink",
+      "video_id": "65540"
+    },
+    {
+      "label": "drink",
+      "video_id": "67594"
+    },
+    {
+      "label": "drink",
+      "video_id": "68041"
+    },
+    {
+      "label": "drink",
+      "video_id": "68660"
+    },
+    {
+      "label": "family",
+      "video_id": "20978"
+    },
+    {
+      "label": "family",
+      "video_id": "20979"
+    },
+    {
+      "label": "family",
+      "video_id": "20980"
+    },
+    {
+      "label": "family",
+      "video_id": "20981"
+    },
+    {
+      "label": "family",
+      "video_id": "20982"
+    },
+    {
+      "label": "family",
+      "video_id": "20983"
+    },
+    {
+      "label": "family",
+      "video_id": "20984"
+    },
+    {
+      "label": "family",
+      "video_id": "20985"
+    },
+    {
+      "label": "family",
+      "video_id": "20986"
+    },
+    {
+      "label": "family",
+      "video_id": "20987"
+    },
+    {
+      "label": "family",
+      "video_id": "20988"
+    },
+    {
+      "label": "family",
+      "video_id": "20990"
+    },
+    {
+      "label": "family",
+      "video_id": "20992"
+    },
+    {
+      "label": "family",
+      "video_id": "65677"
+    },
+    {
+      "label": "family",
+      "video_id": "69016"
+    },
+    {
+      "label": "fine",
+      "video_id": "21869"
+    },
+    {
+      "label": "fine",
+      "video_id": "21870"
+    },
+    {
+      "label": "fine",
+      "video_id": "21871"
+    },
+    {
+      "label": "fine",
+      "video_id": "21875"
+    },
+    {
+      "label": "fine",
+      "video_id": "21876"
+    },
+    {
+      "label": "fine",
+      "video_id": "21878"
+    },
+    {
+      "label": "fine",
+      "video_id": "21883"
+    },
+    {
+      "label": "fine",
+      "video_id": "21884"
+    },
+    {
+      "label": "fine",
+      "video_id": "21885"
+    },
+    {
+      "label": "fine",
+      "video_id": "21888"
+    },
+    {
+      "label": "fine",
+      "video_id": "21889"
+    },
+    {
+      "label": "fine",
+      "video_id": "21891"
+    },
+    {
+      "label": "fine",
+      "video_id": "67659"
+    },
+    {
+      "label": "fine",
+      "video_id": "67660"
+    },
+    {
+      "label": "fine",
+      "video_id": "68048"
+    },
+    {
+      "label": "finish",
+      "video_id": "21941"
+    },
+    {
+      "label": "finish",
+      "video_id": "21943"
+    },
+    {
+      "label": "finish",
+      "video_id": "21945"
+    },
+    {
+      "label": "finish",
+      "video_id": "21950"
+    },
+    {
+      "label": "finish",
+      "video_id": "21951"
+    },
+    {
+      "label": "finish",
+      "video_id": "21953"
+    },
+    {
+      "label": "finish",
+      "video_id": "21954"
+    },
+    {
+      "label": "finish",
+      "video_id": "21955"
+    },
+    {
+      "label": "finish",
+      "video_id": "21956"
+    },
+    {
+      "label": "finish",
+      "video_id": "65721"
+    },
+    {
+      "label": "finish",
+      "video_id": "67663"
+    },
+    {
+      "label": "finish",
+      "video_id": "68050"
+    },
+    {
+      "label": "finish",
+      "video_id": "68674"
+    },
+    {
+      "label": "finish",
+      "video_id": "68688"
+    },
+    {
+      "label": "fish",
+      "video_id": "22115"
+    },
+    {
+      "label": "fish",
+      "video_id": "22116"
+    },
+    {
+      "label": "fish",
+      "video_id": "22118"
+    },
+    {
+      "label": "fish",
+      "video_id": "22119"
+    },
+    {
+      "label": "fish",
+      "video_id": "22120"
+    },
+    {
+      "label": "fish",
+      "video_id": "22121"
+    },
+    {
+      "label": "fish",
+      "video_id": "22124"
+    },
+    {
+      "label": "fish",
+      "video_id": "22125"
+    },
+    {
+      "label": "fish",
+      "video_id": "22127"
+    },
+    {
+      "label": "fish",
+      "video_id": "22129"
+    },
+    {
+      "label": "fish",
+      "video_id": "22130"
+    },
+    {
+      "label": "fish",
+      "video_id": "65731"
+    },
+    {
+      "label": "fish",
+      "video_id": "69325"
+    },
+    {
+      "label": "go",
+      "video_id": "24940"
+    },
+    {
+      "label": "go",
+      "video_id": "24941"
+    },
+    {
+      "label": "go",
+      "video_id": "24943"
+    },
+    {
+      "label": "go",
+      "video_id": "24947"
+    },
+    {
+      "label": "go",
+      "video_id": "24950"
+    },
+    {
+      "label": "go",
+      "video_id": "24951"
+    },
+    {
+      "label": "go",
+      "video_id": "24954"
+    },
+    {
+      "label": "go",
+      "video_id": "24955"
+    },
+    {
+      "label": "go",
+      "video_id": "24956"
+    },
+    {
+      "label": "go",
+      "video_id": "24961"
+    },
+    {
+      "label": "go",
+      "video_id": "24962"
+    },
+    {
+      "label": "go",
+      "video_id": "24965"
+    },
+    {
+      "label": "go",
+      "video_id": "24969"
+    },
+    {
+      "label": "go",
+      "video_id": "24970"
+    },
+    {
+      "label": "go",
+      "video_id": "24971"
+    },
+    {
+      "label": "go",
+      "video_id": "24972"
+    },
+    {
+      "label": "go",
+      "video_id": "24973"
+    },
+    {
+      "label": "go",
+      "video_id": "65824"
+    },
+    {
+      "label": "go",
+      "video_id": "68292"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25321"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25322"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25323"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25324"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25325"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25326"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25327"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25328"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25329"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25332"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25333"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25337"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25338"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25339"
+    },
+    {
+      "label": "graduate",
+      "video_id": "68528"
+    },
+    {
+      "label": "hat",
+      "video_id": "26712"
+    },
+    {
+      "label": "hat",
+      "video_id": "26713"
+    },
+    {
+      "label": "hat",
+      "video_id": "26714"
+    },
+    {
+      "label": "hat",
+      "video_id": "26715"
+    },
+    {
+      "label": "hat",
+      "video_id": "26716"
+    },
+    {
+      "label": "hat",
+      "video_id": "26717"
+    },
+    {
+      "label": "hat",
+      "video_id": "26719"
+    },
+    {
+      "label": "hat",
+      "video_id": "26722"
+    },
+    {
+      "label": "hat",
+      "video_id": "26724"
+    },
+    {
+      "label": "hat",
+      "video_id": "26726"
+    },
+    {
+      "label": "hat",
+      "video_id": "26736"
+    },
+    {
+      "label": "hat",
+      "video_id": "26739"
+    },
+    {
+      "label": "hat",
+      "video_id": "26741"
+    },
+    {
+      "label": "hat",
+      "video_id": "68068"
+    },
+    {
+      "label": "hat",
+      "video_id": "68396"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26971"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26972"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26973"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26974"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26975"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26976"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26977"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26978"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26980"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26981"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26983"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26985"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26986"
+    },
+    {
+      "label": "hearing",
+      "video_id": "68070"
+    },
+    {
+      "label": "hearing",
+      "video_id": "68350"
+    },
+    {
+      "label": "help",
+      "video_id": "27206"
+    },
+    {
+      "label": "help",
+      "video_id": "27207"
+    },
+    {
+      "label": "help",
+      "video_id": "27208"
+    },
+    {
+      "label": "help",
+      "video_id": "27210"
+    },
+    {
+      "label": "help",
+      "video_id": "27211"
+    },
+    {
+      "label": "help",
+      "video_id": "27212"
+    },
+    {
+      "label": "help",
+      "video_id": "27214"
+    },
+    {
+      "label": "help",
+      "video_id": "27215"
+    },
+    {
+      "label": "help",
+      "video_id": "27216"
+    },
+    {
+      "label": "help",
+      "video_id": "27217"
+    },
+    {
+      "label": "help",
+      "video_id": "27218"
+    },
+    {
+      "label": "help",
+      "video_id": "27221"
+    },
+    {
+      "label": "help",
+      "video_id": "65889"
+    },
+    {
+      "label": "help",
+      "video_id": "65890"
+    },
+    {
+      "label": "help",
+      "video_id": "67757"
+    },
+    {
+      "label": "hot",
+      "video_id": "28107"
+    },
+    {
+      "label": "hot",
+      "video_id": "28108"
+    },
+    {
+      "label": "hot",
+      "video_id": "28109"
+    },
+    {
+      "label": "hot",
+      "video_id": "28110"
+    },
+    {
+      "label": "hot",
+      "video_id": "28111"
+    },
+    {
+      "label": "hot",
+      "video_id": "28113"
+    },
+    {
+      "label": "hot",
+      "video_id": "28114"
+    },
+    {
+      "label": "hot",
+      "video_id": "28115"
+    },
+    {
+      "label": "hot",
+      "video_id": "28116"
+    },
+    {
+      "label": "hot",
+      "video_id": "28118"
+    },
+    {
+      "label": "hot",
+      "video_id": "28120"
+    },
+    {
+      "label": "hot",
+      "video_id": "28122"
+    },
+    {
+      "label": "hot",
+      "video_id": "28123"
+    },
+    {
+      "label": "hot",
+      "video_id": "28124"
+    },
+    {
+      "label": "hot",
+      "video_id": "28125"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31752"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31753"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31754"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31755"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31756"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31762"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31763"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31764"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31765"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31766"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31767"
+    },
+    {
+      "label": "kiss",
+      "video_id": "65996"
+    },
+    {
+      "label": "kiss",
+      "video_id": "67817"
+    },
+    {
+      "label": "language",
+      "video_id": "32155"
+    },
+    {
+      "label": "language",
+      "video_id": "32158"
+    },
+    {
+      "label": "language",
+      "video_id": "32160"
+    },
+    {
+      "label": "language",
+      "video_id": "32161"
+    },
+    {
+      "label": "language",
+      "video_id": "32162"
+    },
+    {
+      "label": "language",
+      "video_id": "32163"
+    },
+    {
+      "label": "language",
+      "video_id": "32164"
+    },
+    {
+      "label": "language",
+      "video_id": "32165"
+    },
+    {
+      "label": "language",
+      "video_id": "66007"
+    },
+    {
+      "label": "language",
+      "video_id": "66008"
+    },
+    {
+      "label": "language",
+      "video_id": "68084"
+    },
+    {
+      "label": "language",
+      "video_id": "68085"
+    },
+    {
+      "label": "later",
+      "video_id": "32321"
+    },
+    {
+      "label": "later",
+      "video_id": "32322"
+    },
+    {
+      "label": "later",
+      "video_id": "32324"
+    },
+    {
+      "label": "later",
+      "video_id": "32326"
+    },
+    {
+      "label": "later",
+      "video_id": "32327"
+    },
+    {
+      "label": "later",
+      "video_id": "32328"
+    },
+    {
+      "label": "later",
+      "video_id": "32333"
+    },
+    {
+      "label": "later",
+      "video_id": "32334"
+    },
+    {
+      "label": "later",
+      "video_id": "32335"
+    },
+    {
+      "label": "later",
+      "video_id": "32336"
+    },
+    {
+      "label": "later",
+      "video_id": "32337"
+    },
+    {
+      "label": "later",
+      "video_id": "32338"
+    },
+    {
+      "label": "later",
+      "video_id": "66014"
+    },
+    {
+      "label": "like",
+      "video_id": "33266"
+    },
+    {
+      "label": "like",
+      "video_id": "33267"
+    },
+    {
+      "label": "like",
+      "video_id": "33269"
+    },
+    {
+      "label": "like",
+      "video_id": "33273"
+    },
+    {
+      "label": "like",
+      "video_id": "33274"
+    },
+    {
+      "label": "like",
+      "video_id": "33277"
+    },
+    {
+      "label": "like",
+      "video_id": "33278"
+    },
+    {
+      "label": "like",
+      "video_id": "33279"
+    },
+    {
+      "label": "like",
+      "video_id": "33281"
+    },
+    {
+      "label": "like",
+      "video_id": "33282"
+    },
+    {
+      "label": "like",
+      "video_id": "33283"
+    },
+    {
+      "label": "like",
+      "video_id": "33284"
+    },
+    {
+      "label": "like",
+      "video_id": "33285"
+    },
+    {
+      "label": "man",
+      "video_id": "34732"
+    },
+    {
+      "label": "man",
+      "video_id": "34733"
+    },
+    {
+      "label": "man",
+      "video_id": "34734"
+    },
+    {
+      "label": "man",
+      "video_id": "34736"
+    },
+    {
+      "label": "man",
+      "video_id": "34737"
+    },
+    {
+      "label": "man",
+      "video_id": "34738"
+    },
+    {
+      "label": "man",
+      "video_id": "34739"
+    },
+    {
+      "label": "man",
+      "video_id": "34741"
+    },
+    {
+      "label": "man",
+      "video_id": "34742"
+    },
+    {
+      "label": "man",
+      "video_id": "34744"
+    },
+    {
+      "label": "man",
+      "video_id": "34745"
+    },
+    {
+      "label": "man",
+      "video_id": "34746"
+    },
+    {
+      "label": "man",
+      "video_id": "66098"
+    },
+    {
+      "label": "man",
+      "video_id": "66099"
+    },
+    {
+      "label": "man",
+      "video_id": "68794"
+    },
+    {
+      "label": "many",
+      "video_id": "34823"
+    },
+    {
+      "label": "many",
+      "video_id": "34824"
+    },
+    {
+      "label": "many",
+      "video_id": "34825"
+    },
+    {
+      "label": "many",
+      "video_id": "34826"
+    },
+    {
+      "label": "many",
+      "video_id": "34827"
+    },
+    {
+      "label": "many",
+      "video_id": "34829"
+    },
+    {
+      "label": "many",
+      "video_id": "34830"
+    },
+    {
+      "label": "many",
+      "video_id": "34831"
+    },
+    {
+      "label": "many",
+      "video_id": "34832"
+    },
+    {
+      "label": "many",
+      "video_id": "34833"
+    },
+    {
+      "label": "many",
+      "video_id": "34835"
+    },
+    {
+      "label": "many",
+      "video_id": "34837"
+    },
+    {
+      "label": "many",
+      "video_id": "34838"
+    },
+    {
+      "label": "many",
+      "video_id": "34839"
+    },
+    {
+      "label": "many",
+      "video_id": "67873"
+    },
+    {
+      "label": "mother",
+      "video_id": "36929"
+    },
+    {
+      "label": "mother",
+      "video_id": "36930"
+    },
+    {
+      "label": "mother",
+      "video_id": "36931"
+    },
+    {
+      "label": "mother",
+      "video_id": "36932"
+    },
+    {
+      "label": "mother",
+      "video_id": "36933"
+    },
+    {
+      "label": "mother",
+      "video_id": "36936"
+    },
+    {
+      "label": "mother",
+      "video_id": "36937"
+    },
+    {
+      "label": "mother",
+      "video_id": "36938"
+    },
+    {
+      "label": "mother",
+      "video_id": "36939"
+    },
+    {
+      "label": "mother",
+      "video_id": "36941"
+    },
+    {
+      "label": "mother",
+      "video_id": "36942"
+    },
+    {
+      "label": "mother",
+      "video_id": "36944"
+    },
+    {
+      "label": "mother",
+      "video_id": "36946"
+    },
+    {
+      "label": "mother",
+      "video_id": "66146"
+    },
+    {
+      "label": "mother",
+      "video_id": "66147"
+    },
+    {
+      "label": "no",
+      "video_id": "38524"
+    },
+    {
+      "label": "no",
+      "video_id": "38527"
+    },
+    {
+      "label": "no",
+      "video_id": "38529"
+    },
+    {
+      "label": "no",
+      "video_id": "38530"
+    },
+    {
+      "label": "no",
+      "video_id": "38532"
+    },
+    {
+      "label": "no",
+      "video_id": "38534"
+    },
+    {
+      "label": "no",
+      "video_id": "38536"
+    },
+    {
+      "label": "no",
+      "video_id": "38538"
+    },
+    {
+      "label": "no",
+      "video_id": "38539"
+    },
+    {
+      "label": "no",
+      "video_id": "38540"
+    },
+    {
+      "label": "no",
+      "video_id": "38541"
+    },
+    {
+      "label": "no",
+      "video_id": "38542"
+    },
+    {
+      "label": "no",
+      "video_id": "38544"
+    },
+    {
+      "label": "no",
+      "video_id": "66183"
+    },
+    {
+      "label": "no",
+      "video_id": "67934"
+    },
+    {
+      "label": "now",
+      "video_id": "38990"
+    },
+    {
+      "label": "now",
+      "video_id": "38995"
+    },
+    {
+      "label": "now",
+      "video_id": "38996"
+    },
+    {
+      "label": "now",
+      "video_id": "38997"
+    },
+    {
+      "label": "now",
+      "video_id": "38999"
+    },
+    {
+      "label": "now",
+      "video_id": "39001"
+    },
+    {
+      "label": "now",
+      "video_id": "39002"
+    },
+    {
+      "label": "now",
+      "video_id": "39003"
+    },
+    {
+      "label": "now",
+      "video_id": "39004"
+    },
+    {
+      "label": "now",
+      "video_id": "39006"
+    },
+    {
+      "label": "now",
+      "video_id": "67937"
+    },
+    {
+      "label": "now",
+      "video_id": "68114"
+    },
+    {
+      "label": "now",
+      "video_id": "68694"
+    },
+    {
+      "label": "now",
+      "video_id": "68770"
+    },
+    {
+      "label": "orange",
+      "video_id": "40115"
+    },
+    {
+      "label": "orange",
+      "video_id": "40116"
+    },
+    {
+      "label": "orange",
+      "video_id": "40117"
+    },
+    {
+      "label": "orange",
+      "video_id": "40119"
+    },
+    {
+      "label": "orange",
+      "video_id": "40120"
+    },
+    {
+      "label": "orange",
+      "video_id": "40121"
+    },
+    {
+      "label": "orange",
+      "video_id": "40122"
+    },
+    {
+      "label": "orange",
+      "video_id": "40123"
+    },
+    {
+      "label": "orange",
+      "video_id": "40124"
+    },
+    {
+      "label": "orange",
+      "video_id": "40128"
+    },
+    {
+      "label": "orange",
+      "video_id": "40129"
+    },
+    {
+      "label": "orange",
+      "video_id": "40130"
+    },
+    {
+      "label": "orange",
+      "video_id": "66246"
+    },
+    {
+      "label": "orange",
+      "video_id": "68122"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51056"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51057"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51058"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51059"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51060"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51061"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51063"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51064"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51069"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51070"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51072"
+    },
+    {
+      "label": "shirt",
+      "video_id": "67188"
+    },
+    {
+      "label": "shirt",
+      "video_id": "68928"
+    },
+    {
+      "label": "study",
+      "video_id": "55361"
+    },
+    {
+      "label": "study",
+      "video_id": "55362"
+    },
+    {
+      "label": "study",
+      "video_id": "55363"
+    },
+    {
+      "label": "study",
+      "video_id": "55364"
+    },
+    {
+      "label": "study",
+      "video_id": "55365"
+    },
+    {
+      "label": "study",
+      "video_id": "55366"
+    },
+    {
+      "label": "study",
+      "video_id": "55367"
+    },
+    {
+      "label": "study",
+      "video_id": "55368"
+    },
+    {
+      "label": "study",
+      "video_id": "55369"
+    },
+    {
+      "label": "study",
+      "video_id": "55370"
+    },
+    {
+      "label": "study",
+      "video_id": "55372"
+    },
+    {
+      "label": "study",
+      "video_id": "55374"
+    },
+    {
+      "label": "study",
+      "video_id": "66575"
+    },
+    {
+      "label": "study",
+      "video_id": "68162"
+    },
+    {
+      "label": "study",
+      "video_id": "68624"
+    },
+    {
+      "label": "table",
+      "video_id": "56556"
+    },
+    {
+      "label": "table",
+      "video_id": "56557"
+    },
+    {
+      "label": "table",
+      "video_id": "56558"
+    },
+    {
+      "label": "table",
+      "video_id": "56560"
+    },
+    {
+      "label": "table",
+      "video_id": "56563"
+    },
+    {
+      "label": "table",
+      "video_id": "56564"
+    },
+    {
+      "label": "table",
+      "video_id": "56566"
+    },
+    {
+      "label": "table",
+      "video_id": "56568"
+    },
+    {
+      "label": "table",
+      "video_id": "56569"
+    },
+    {
+      "label": "table",
+      "video_id": "56571"
+    },
+    {
+      "label": "table",
+      "video_id": "56573"
+    },
+    {
+      "label": "table",
+      "video_id": "56574"
+    },
+    {
+      "label": "table",
+      "video_id": "56576"
+    },
+    {
+      "label": "table",
+      "video_id": "56577"
+    },
+    {
+      "label": "table",
+      "video_id": "56579"
+    },
+    {
+      "label": "tall",
+      "video_id": "56837"
+    },
+    {
+      "label": "tall",
+      "video_id": "56838"
+    },
+    {
+      "label": "tall",
+      "video_id": "56839"
+    },
+    {
+      "label": "tall",
+      "video_id": "56841"
+    },
+    {
+      "label": "tall",
+      "video_id": "56842"
+    },
+    {
+      "label": "tall",
+      "video_id": "56844"
+    },
+    {
+      "label": "tall",
+      "video_id": "56846"
+    },
+    {
+      "label": "tall",
+      "video_id": "56848"
+    },
+    {
+      "label": "tall",
+      "video_id": "56849"
+    },
+    {
+      "label": "tall",
+      "video_id": "56851"
+    },
+    {
+      "label": "tall",
+      "video_id": "56852"
+    },
+    {
+      "label": "tall",
+      "video_id": "66592"
+    },
+    {
+      "label": "tall",
+      "video_id": "67279"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57630"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57631"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57632"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57633"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57634"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57635"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57636"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57638"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57641"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57642"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57643"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57645"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57647"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "67292"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "69092"
+    },
+    {
+      "label": "thin",
+      "video_id": "57934"
+    },
+    {
+      "label": "thin",
+      "video_id": "57935"
+    },
+    {
+      "label": "thin",
+      "video_id": "57936"
+    },
+    {
+      "label": "thin",
+      "video_id": "57937"
+    },
+    {
+      "label": "thin",
+      "video_id": "57939"
+    },
+    {
+      "label": "thin",
+      "video_id": "57940"
+    },
+    {
+      "label": "thin",
+      "video_id": "57942"
+    },
+    {
+      "label": "thin",
+      "video_id": "57947"
+    },
+    {
+      "label": "thin",
+      "video_id": "57949"
+    },
+    {
+      "label": "thin",
+      "video_id": "57950"
+    },
+    {
+      "label": "thin",
+      "video_id": "57952"
+    },
+    {
+      "label": "thin",
+      "video_id": "57953"
+    },
+    {
+      "label": "thin",
+      "video_id": "66606"
+    },
+    {
+      "label": "thin",
+      "video_id": "67299"
+    },
+    {
+      "label": "walk",
+      "video_id": "62159"
+    },
+    {
+      "label": "walk",
+      "video_id": "62163"
+    },
+    {
+      "label": "walk",
+      "video_id": "62164"
+    },
+    {
+      "label": "walk",
+      "video_id": "62165"
+    },
+    {
+      "label": "walk",
+      "video_id": "62168"
+    },
+    {
+      "label": "walk",
+      "video_id": "62169"
+    },
+    {
+      "label": "walk",
+      "video_id": "62170"
+    },
+    {
+      "label": "walk",
+      "video_id": "62171"
+    },
+    {
+      "label": "walk",
+      "video_id": "62172"
+    },
+    {
+      "label": "walk",
+      "video_id": "62173"
+    },
+    {
+      "label": "walk",
+      "video_id": "62174"
+    },
+    {
+      "label": "walk",
+      "video_id": "62175"
+    },
+    {
+      "label": "walk",
+      "video_id": "66742"
+    },
+    {
+      "label": "walk",
+      "video_id": "66743"
+    },
+    {
+      "label": "walk",
+      "video_id": "67036"
+    },
+    {
+      "label": "what",
+      "video_id": "62964"
+    },
+    {
+      "label": "what",
+      "video_id": "62966"
+    },
+    {
+      "label": "what",
+      "video_id": "62968"
+    },
+    {
+      "label": "what",
+      "video_id": "62970"
+    },
+    {
+      "label": "what",
+      "video_id": "62971"
+    },
+    {
+      "label": "what",
+      "video_id": "62973"
+    },
+    {
+      "label": "what",
+      "video_id": "62979"
+    },
+    {
+      "label": "what",
+      "video_id": "62982"
+    },
+    {
+      "label": "what",
+      "video_id": "62984"
+    },
+    {
+      "label": "what",
+      "video_id": "62986"
+    },
+    {
+      "label": "what",
+      "video_id": "66769"
+    },
+    {
+      "label": "what",
+      "video_id": "67057"
+    },
+    {
+      "label": "what",
+      "video_id": "67058"
+    },
+    {
+      "label": "what",
+      "video_id": "68330"
+    },
+    {
+      "label": "white",
+      "video_id": "63200"
+    },
+    {
+      "label": "white",
+      "video_id": "63202"
+    },
+    {
+      "label": "white",
+      "video_id": "63203"
+    },
+    {
+      "label": "white",
+      "video_id": "63204"
+    },
+    {
+      "label": "white",
+      "video_id": "63205"
+    },
+    {
+      "label": "white",
+      "video_id": "63206"
+    },
+    {
+      "label": "white",
+      "video_id": "63207"
+    },
+    {
+      "label": "white",
+      "video_id": "63208"
+    },
+    {
+      "label": "white",
+      "video_id": "63209"
+    },
+    {
+      "label": "white",
+      "video_id": "63210"
+    },
+    {
+      "label": "white",
+      "video_id": "63212"
+    },
+    {
+      "label": "white",
+      "video_id": "63214"
+    },
+    {
+      "label": "white",
+      "video_id": "68182"
+    },
+    {
+      "label": "white",
+      "video_id": "68622"
+    },
+    {
+      "label": "who",
+      "video_id": "63225"
+    },
+    {
+      "label": "who",
+      "video_id": "63227"
+    },
+    {
+      "label": "who",
+      "video_id": "63228"
+    },
+    {
+      "label": "who",
+      "video_id": "63231"
+    },
+    {
+      "label": "who",
+      "video_id": "63232"
+    },
+    {
+      "label": "who",
+      "video_id": "63236"
+    },
+    {
+      "label": "who",
+      "video_id": "63238"
+    },
+    {
+      "label": "who",
+      "video_id": "63239"
+    },
+    {
+      "label": "who",
+      "video_id": "63240"
+    },
+    {
+      "label": "who",
+      "video_id": "63241"
+    },
+    {
+      "label": "who",
+      "video_id": "63242"
+    },
+    {
+      "label": "who",
+      "video_id": "66778"
+    },
+    {
+      "label": "who",
+      "video_id": "66779"
+    },
+    {
+      "label": "who",
+      "video_id": "66780"
+    },
+    {
+      "label": "who",
+      "video_id": "67066"
+    },
+    {
+      "label": "who",
+      "video_id": "68183"
+    },
+    {
+      "label": "who",
+      "video_id": "68890"
+    },
+    {
+      "label": "who",
+      "video_id": "69534"
+    },
+    {
+      "label": "woman",
+      "video_id": "63665"
+    },
+    {
+      "label": "woman",
+      "video_id": "63666"
+    },
+    {
+      "label": "woman",
+      "video_id": "63667"
+    },
+    {
+      "label": "woman",
+      "video_id": "63668"
+    },
+    {
+      "label": "woman",
+      "video_id": "63670"
+    },
+    {
+      "label": "woman",
+      "video_id": "63671"
+    },
+    {
+      "label": "woman",
+      "video_id": "63672"
+    },
+    {
+      "label": "woman",
+      "video_id": "63673"
+    },
+    {
+      "label": "woman",
+      "video_id": "63676"
+    },
+    {
+      "label": "woman",
+      "video_id": "63677"
+    },
+    {
+      "label": "woman",
+      "video_id": "63678"
+    },
+    {
+      "label": "woman",
+      "video_id": "63679"
+    },
+    {
+      "label": "woman",
+      "video_id": "66798"
+    },
+    {
+      "label": "woman",
+      "video_id": "66799"
+    },
+    {
+      "label": "woman",
+      "video_id": "67078"
+    },
+    {
+      "label": "year",
+      "video_id": "64212"
+    },
+    {
+      "label": "year",
+      "video_id": "64213"
+    },
+    {
+      "label": "year",
+      "video_id": "64215"
+    },
+    {
+      "label": "year",
+      "video_id": "64217"
+    },
+    {
+      "label": "year",
+      "video_id": "64218"
+    },
+    {
+      "label": "year",
+      "video_id": "64219"
+    },
+    {
+      "label": "year",
+      "video_id": "64221"
+    },
+    {
+      "label": "year",
+      "video_id": "64222"
+    },
+    {
+      "label": "year",
+      "video_id": "64223"
+    },
+    {
+      "label": "year",
+      "video_id": "64224"
+    },
+    {
+      "label": "year",
+      "video_id": "66816"
+    },
+    {
+      "label": "year",
+      "video_id": "66818"
+    },
+    {
+      "label": "year",
+      "video_id": "67012"
+    },
+    {
+      "label": "year",
+      "video_id": "68992"
+    },
+    {
+      "label": "yes",
+      "video_id": "64280"
+    },
+    {
+      "label": "yes",
+      "video_id": "64281"
+    },
+    {
+      "label": "yes",
+      "video_id": "64283"
+    },
+    {
+      "label": "yes",
+      "video_id": "64284"
+    },
+    {
+      "label": "yes",
+      "video_id": "64288"
+    },
+    {
+      "label": "yes",
+      "video_id": "64289"
+    },
+    {
+      "label": "yes",
+      "video_id": "64290"
+    },
+    {
+      "label": "yes",
+      "video_id": "64291"
+    },
+    {
+      "label": "yes",
+      "video_id": "64292"
+    },
+    {
+      "label": "yes",
+      "video_id": "64294"
+    },
+    {
+      "label": "yes",
+      "video_id": "64295"
+    },
+    {
+      "label": "yes",
+      "video_id": "64296"
+    },
+    {
+      "label": "yes",
+      "video_id": "64299"
+    },
+    {
+      "label": "yes",
+      "video_id": "64300"
+    },
+    {
+      "label": "yes",
+      "video_id": "66820"
+    }
+  ],
+  "validation": [
+    {
+      "label": "all",
+      "video_id": "01997"
+    },
+    {
+      "label": "all",
+      "video_id": "01999"
+    },
+    {
+      "label": "all",
+      "video_id": "68001"
+    },
+    {
+      "label": "bed",
+      "video_id": "05643"
+    },
+    {
+      "label": "bed",
+      "video_id": "65163"
+    },
+    {
+      "label": "bed",
+      "video_id": "67400"
+    },
+    {
+      "label": "before",
+      "video_id": "05736"
+    },
+    {
+      "label": "before",
+      "video_id": "05737"
+    },
+    {
+      "label": "before",
+      "video_id": "05746"
+    },
+    {
+      "label": "before",
+      "video_id": "05750"
+    },
+    {
+      "label": "black",
+      "video_id": "06476"
+    },
+    {
+      "label": "black",
+      "video_id": "68230"
+    },
+    {
+      "label": "black",
+      "video_id": "69236"
+    },
+    {
+      "label": "blue",
+      "video_id": "06843"
+    },
+    {
+      "label": "blue",
+      "video_id": "67420"
+    },
+    {
+      "label": "blue",
+      "video_id": "69238"
+    },
+    {
+      "label": "book",
+      "video_id": "07083"
+    },
+    {
+      "label": "book",
+      "video_id": "07094"
+    },
+    {
+      "label": "book",
+      "video_id": "07096"
+    },
+    {
+      "label": "book",
+      "video_id": "07098"
+    },
+    {
+      "label": "book",
+      "video_id": "07099"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07388"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07398"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07403"
+    },
+    {
+      "label": "can",
+      "video_id": "08945"
+    },
+    {
+      "label": "can",
+      "video_id": "65294"
+    },
+    {
+      "label": "can",
+      "video_id": "67465"
+    },
+    {
+      "label": "candy",
+      "video_id": "08918"
+    },
+    {
+      "label": "candy",
+      "video_id": "08922"
+    },
+    {
+      "label": "candy",
+      "video_id": "08929"
+    },
+    {
+      "label": "candy",
+      "video_id": "67468"
+    },
+    {
+      "label": "chair",
+      "video_id": "09851"
+    },
+    {
+      "label": "chair",
+      "video_id": "09854"
+    },
+    {
+      "label": "chair",
+      "video_id": "09862"
+    },
+    {
+      "label": "chair",
+      "video_id": "67483"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11314"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11315"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11319"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11325"
+    },
+    {
+      "label": "computer",
+      "video_id": "12312"
+    },
+    {
+      "label": "computer",
+      "video_id": "12315"
+    },
+    {
+      "label": "computer",
+      "video_id": "12326"
+    },
+    {
+      "label": "computer",
+      "video_id": "12333"
+    },
+    {
+      "label": "computer",
+      "video_id": "12335"
+    },
+    {
+      "label": "cool",
+      "video_id": "13197"
+    },
+    {
+      "label": "cool",
+      "video_id": "13203"
+    },
+    {
+      "label": "cool",
+      "video_id": "13207"
+    },
+    {
+      "label": "cool",
+      "video_id": "65402"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13633"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13634"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13639"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13641"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14887"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14891"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14901"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14903"
+    },
+    {
+      "label": "dog",
+      "video_id": "17083"
+    },
+    {
+      "label": "dog",
+      "video_id": "17096"
+    },
+    {
+      "label": "dog",
+      "video_id": "68035"
+    },
+    {
+      "label": "drink",
+      "video_id": "17724"
+    },
+    {
+      "label": "drink",
+      "video_id": "17734"
+    },
+    {
+      "label": "drink",
+      "video_id": "68042"
+    },
+    {
+      "label": "drink",
+      "video_id": "68538"
+    },
+    {
+      "label": "drink",
+      "video_id": "69302"
+    },
+    {
+      "label": "family",
+      "video_id": "20989"
+    },
+    {
+      "label": "family",
+      "video_id": "67642"
+    },
+    {
+      "label": "family",
+      "video_id": "69316"
+    },
+    {
+      "label": "fine",
+      "video_id": "21872"
+    },
+    {
+      "label": "fine",
+      "video_id": "21874"
+    },
+    {
+      "label": "fine",
+      "video_id": "21886"
+    },
+    {
+      "label": "fine",
+      "video_id": "21887"
+    },
+    {
+      "label": "finish",
+      "video_id": "21942"
+    },
+    {
+      "label": "finish",
+      "video_id": "21946"
+    },
+    {
+      "label": "finish",
+      "video_id": "21949"
+    },
+    {
+      "label": "finish",
+      "video_id": "21952"
+    },
+    {
+      "label": "fish",
+      "video_id": "22113"
+    },
+    {
+      "label": "fish",
+      "video_id": "22114"
+    },
+    {
+      "label": "fish",
+      "video_id": "22128"
+    },
+    {
+      "label": "fish",
+      "video_id": "67667"
+    },
+    {
+      "label": "go",
+      "video_id": "24946"
+    },
+    {
+      "label": "go",
+      "video_id": "24948"
+    },
+    {
+      "label": "go",
+      "video_id": "24952"
+    },
+    {
+      "label": "go",
+      "video_id": "69345"
+    },
+    {
+      "label": "graduate",
+      "video_id": "25330"
+    },
+    {
+      "label": "graduate",
+      "video_id": "65843"
+    },
+    {
+      "label": "hat",
+      "video_id": "26721"
+    },
+    {
+      "label": "hat",
+      "video_id": "67745"
+    },
+    {
+      "label": "hat",
+      "video_id": "69359"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26982"
+    },
+    {
+      "label": "hearing",
+      "video_id": "67750"
+    },
+    {
+      "label": "help",
+      "video_id": "27219"
+    },
+    {
+      "label": "help",
+      "video_id": "27220"
+    },
+    {
+      "label": "help",
+      "video_id": "65891"
+    },
+    {
+      "label": "help",
+      "video_id": "69364"
+    },
+    {
+      "label": "hot",
+      "video_id": "28112"
+    },
+    {
+      "label": "hot",
+      "video_id": "69368"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31751"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31757"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31759"
+    },
+    {
+      "label": "language",
+      "video_id": "32154"
+    },
+    {
+      "label": "language",
+      "video_id": "32156"
+    },
+    {
+      "label": "language",
+      "video_id": "67827"
+    },
+    {
+      "label": "language",
+      "video_id": "68904"
+    },
+    {
+      "label": "later",
+      "video_id": "32320"
+    },
+    {
+      "label": "later",
+      "video_id": "32323"
+    },
+    {
+      "label": "later",
+      "video_id": "32325"
+    },
+    {
+      "label": "later",
+      "video_id": "66015"
+    },
+    {
+      "label": "like",
+      "video_id": "33268"
+    },
+    {
+      "label": "like",
+      "video_id": "33270"
+    },
+    {
+      "label": "like",
+      "video_id": "33271"
+    },
+    {
+      "label": "like",
+      "video_id": "33280"
+    },
+    {
+      "label": "man",
+      "video_id": "66097"
+    },
+    {
+      "label": "man",
+      "video_id": "67872"
+    },
+    {
+      "label": "man",
+      "video_id": "69395"
+    },
+    {
+      "label": "many",
+      "video_id": "34828"
+    },
+    {
+      "label": "many",
+      "video_id": "69396"
+    },
+    {
+      "label": "mother",
+      "video_id": "36934"
+    },
+    {
+      "label": "mother",
+      "video_id": "36945"
+    },
+    {
+      "label": "mother",
+      "video_id": "69402"
+    },
+    {
+      "label": "no",
+      "video_id": "38533"
+    },
+    {
+      "label": "no",
+      "video_id": "68110"
+    },
+    {
+      "label": "no",
+      "video_id": "68406"
+    },
+    {
+      "label": "no",
+      "video_id": "69411"
+    },
+    {
+      "label": "now",
+      "video_id": "38994"
+    },
+    {
+      "label": "now",
+      "video_id": "39000"
+    },
+    {
+      "label": "now",
+      "video_id": "69413"
+    },
+    {
+      "label": "orange",
+      "video_id": "40118"
+    },
+    {
+      "label": "orange",
+      "video_id": "69422"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51067"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51071"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51081"
+    },
+    {
+      "label": "study",
+      "video_id": "55371"
+    },
+    {
+      "label": "study",
+      "video_id": "55373"
+    },
+    {
+      "label": "study",
+      "video_id": "68428"
+    },
+    {
+      "label": "table",
+      "video_id": "56578"
+    },
+    {
+      "label": "table",
+      "video_id": "68972"
+    },
+    {
+      "label": "tall",
+      "video_id": "56840"
+    },
+    {
+      "label": "tall",
+      "video_id": "56845"
+    },
+    {
+      "label": "tall",
+      "video_id": "56850"
+    },
+    {
+      "label": "tall",
+      "video_id": "66591"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57628"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57629"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57639"
+    },
+    {
+      "label": "thin",
+      "video_id": "57933"
+    },
+    {
+      "label": "thin",
+      "video_id": "57945"
+    },
+    {
+      "label": "thin",
+      "video_id": "57948"
+    },
+    {
+      "label": "thin",
+      "video_id": "66607"
+    },
+    {
+      "label": "walk",
+      "video_id": "62158"
+    },
+    {
+      "label": "walk",
+      "video_id": "68177"
+    },
+    {
+      "label": "walk",
+      "video_id": "68852"
+    },
+    {
+      "label": "walk",
+      "video_id": "68918"
+    },
+    {
+      "label": "what",
+      "video_id": "62965"
+    },
+    {
+      "label": "what",
+      "video_id": "62988"
+    },
+    {
+      "label": "what",
+      "video_id": "69531"
+    },
+    {
+      "label": "white",
+      "video_id": "63211"
+    },
+    {
+      "label": "white",
+      "video_id": "63213"
+    },
+    {
+      "label": "white",
+      "video_id": "69533"
+    },
+    {
+      "label": "who",
+      "video_id": "63229"
+    },
+    {
+      "label": "who",
+      "video_id": "63230"
+    },
+    {
+      "label": "who",
+      "video_id": "63234"
+    },
+    {
+      "label": "who",
+      "video_id": "63237"
+    },
+    {
+      "label": "woman",
+      "video_id": "63669"
+    },
+    {
+      "label": "woman",
+      "video_id": "68187"
+    },
+    {
+      "label": "woman",
+      "video_id": "68764"
+    },
+    {
+      "label": "year",
+      "video_id": "64211"
+    },
+    {
+      "label": "year",
+      "video_id": "64216"
+    },
+    {
+      "label": "year",
+      "video_id": "68190"
+    },
+    {
+      "label": "year",
+      "video_id": "68416"
+    },
+    {
+      "label": "yes",
+      "video_id": "64287"
+    },
+    {
+      "label": "yes",
+      "video_id": "64298"
+    },
+    {
+      "label": "yes",
+      "video_id": "68192"
+    },
+    {
+      "label": "yes",
+      "video_id": "69546"
+    }
+  ],
+  "test": [
+    {
+      "label": "all",
+      "video_id": "01986"
+    },
+    {
+      "label": "all",
+      "video_id": "01996"
+    },
+    {
+      "label": "all",
+      "video_id": "68720"
+    },
+    {
+      "label": "bed",
+      "video_id": "05639"
+    },
+    {
+      "label": "before",
+      "video_id": "05727"
+    },
+    {
+      "label": "before",
+      "video_id": "05735"
+    },
+    {
+      "label": "before",
+      "video_id": "05739"
+    },
+    {
+      "label": "before",
+      "video_id": "05741"
+    },
+    {
+      "label": "black",
+      "video_id": "06481"
+    },
+    {
+      "label": "black",
+      "video_id": "06483"
+    },
+    {
+      "label": "blue",
+      "video_id": "06845"
+    },
+    {
+      "label": "book",
+      "video_id": "07072"
+    },
+    {
+      "label": "book",
+      "video_id": "07092"
+    },
+    {
+      "label": "book",
+      "video_id": "07093"
+    },
+    {
+      "label": "book",
+      "video_id": "07095"
+    },
+    {
+      "label": "bowling",
+      "video_id": "07400"
+    },
+    {
+      "label": "can",
+      "video_id": "08947"
+    },
+    {
+      "label": "can",
+      "video_id": "69257"
+    },
+    {
+      "label": "candy",
+      "video_id": "08915"
+    },
+    {
+      "label": "candy",
+      "video_id": "08925"
+    },
+    {
+      "label": "candy",
+      "video_id": "65300"
+    },
+    {
+      "label": "chair",
+      "video_id": "09855"
+    },
+    {
+      "label": "chair",
+      "video_id": "09867"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11311"
+    },
+    {
+      "label": "clothes",
+      "video_id": "11318"
+    },
+    {
+      "label": "computer",
+      "video_id": "12320"
+    },
+    {
+      "label": "computer",
+      "video_id": "12332"
+    },
+    {
+      "label": "computer",
+      "video_id": "12336"
+    },
+    {
+      "label": "computer",
+      "video_id": "67519"
+    },
+    {
+      "label": "cool",
+      "video_id": "13196"
+    },
+    {
+      "label": "cool",
+      "video_id": "13198"
+    },
+    {
+      "label": "cousin",
+      "video_id": "13635"
+    },
+    {
+      "label": "cousin",
+      "video_id": "65415"
+    },
+    {
+      "label": "cousin",
+      "video_id": "67535"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14883"
+    },
+    {
+      "label": "deaf",
+      "video_id": "14888"
+    },
+    {
+      "label": "dog",
+      "video_id": "17097"
+    },
+    {
+      "label": "dog",
+      "video_id": "65506"
+    },
+    {
+      "label": "dog",
+      "video_id": "67578"
+    },
+    {
+      "label": "drink",
+      "video_id": "17713"
+    },
+    {
+      "label": "drink",
+      "video_id": "17716"
+    },
+    {
+      "label": "drink",
+      "video_id": "17718"
+    },
+    {
+      "label": "drink",
+      "video_id": "17730"
+    },
+    {
+      "label": "family",
+      "video_id": "20991"
+    },
+    {
+      "label": "fine",
+      "video_id": "21890"
+    },
+    {
+      "label": "fine",
+      "video_id": "65717"
+    },
+    {
+      "label": "finish",
+      "video_id": "21944"
+    },
+    {
+      "label": "fish",
+      "video_id": "22117"
+    },
+    {
+      "label": "fish",
+      "video_id": "22126"
+    },
+    {
+      "label": "go",
+      "video_id": "24960"
+    },
+    {
+      "label": "go",
+      "video_id": "67715"
+    },
+    {
+      "label": "graduate",
+      "video_id": "67722"
+    },
+    {
+      "label": "hat",
+      "video_id": "26723"
+    },
+    {
+      "label": "hearing",
+      "video_id": "26984"
+    },
+    {
+      "label": "hearing",
+      "video_id": "65884"
+    },
+    {
+      "label": "help",
+      "video_id": "27209"
+    },
+    {
+      "label": "help",
+      "video_id": "27213"
+    },
+    {
+      "label": "hot",
+      "video_id": "28119"
+    },
+    {
+      "label": "hot",
+      "video_id": "28121"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31749"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31750"
+    },
+    {
+      "label": "kiss",
+      "video_id": "31758"
+    },
+    {
+      "label": "language",
+      "video_id": "32157"
+    },
+    {
+      "label": "language",
+      "video_id": "32166"
+    },
+    {
+      "label": "language",
+      "video_id": "32167"
+    },
+    {
+      "label": "later",
+      "video_id": "32329"
+    },
+    {
+      "label": "later",
+      "video_id": "67829"
+    },
+    {
+      "label": "like",
+      "video_id": "33286"
+    },
+    {
+      "label": "like",
+      "video_id": "68093"
+    },
+    {
+      "label": "like",
+      "video_id": "69389"
+    },
+    {
+      "label": "man",
+      "video_id": "34743"
+    },
+    {
+      "label": "many",
+      "video_id": "34834"
+    },
+    {
+      "label": "many",
+      "video_id": "34836"
+    },
+    {
+      "label": "mother",
+      "video_id": "36940"
+    },
+    {
+      "label": "mother",
+      "video_id": "67908"
+    },
+    {
+      "label": "no",
+      "video_id": "38525"
+    },
+    {
+      "label": "no",
+      "video_id": "38531"
+    },
+    {
+      "label": "now",
+      "video_id": "38991"
+    },
+    {
+      "label": "now",
+      "video_id": "39005"
+    },
+    {
+      "label": "orange",
+      "video_id": "40126"
+    },
+    {
+      "label": "orange",
+      "video_id": "67949"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51066"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51068"
+    },
+    {
+      "label": "shirt",
+      "video_id": "51077"
+    },
+    {
+      "label": "study",
+      "video_id": "55375"
+    },
+    {
+      "label": "table",
+      "video_id": "56552"
+    },
+    {
+      "label": "table",
+      "video_id": "56567"
+    },
+    {
+      "label": "table",
+      "video_id": "67275"
+    },
+    {
+      "label": "tall",
+      "video_id": "56843"
+    },
+    {
+      "label": "tall",
+      "video_id": "67278"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57637"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57640"
+    },
+    {
+      "label": "thanksgiving",
+      "video_id": "57646"
+    },
+    {
+      "label": "thin",
+      "video_id": "57941"
+    },
+    {
+      "label": "thin",
+      "video_id": "57943"
+    },
+    {
+      "label": "thin",
+      "video_id": "57944"
+    },
+    {
+      "label": "walk",
+      "video_id": "62160"
+    },
+    {
+      "label": "walk",
+      "video_id": "62166"
+    },
+    {
+      "label": "what",
+      "video_id": "62967"
+    },
+    {
+      "label": "what",
+      "video_id": "62975"
+    },
+    {
+      "label": "what",
+      "video_id": "62987"
+    },
+    {
+      "label": "white",
+      "video_id": "63201"
+    },
+    {
+      "label": "who",
+      "video_id": "63226"
+    },
+    {
+      "label": "who",
+      "video_id": "63233"
+    },
+    {
+      "label": "woman",
+      "video_id": "63664"
+    },
+    {
+      "label": "woman",
+      "video_id": "63675"
+    },
+    {
+      "label": "year",
+      "video_id": "64201"
+    },
+    {
+      "label": "year",
+      "video_id": "64209"
+    },
+    {
+      "label": "year",
+      "video_id": "64210"
+    },
+    {
+      "label": "yes",
+      "video_id": "64293"
+    },
+    {
+      "label": "yes",
+      "video_id": "64297"
+    }
+  ],
+  "single_sample_labels_without_test": []
+}
