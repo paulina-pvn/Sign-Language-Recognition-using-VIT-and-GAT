@@ -17,10 +17,17 @@ from tqdm import tqdm
 
 from training.dataset_loader import WLASLDataset
 from models.fusion_model import SignLanguageModel
+from models.pose_transformer import PoseTransformer
 
 
-def load_compatible_weights(model, checkpoint, labels, keep_classifier=False):
+def load_compatible_weights(model, checkpoint, labels, keep_classifier=False, architecture="vit_gat"):
     saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    saved_architecture = saved.get("architecture", "vit_gat") if isinstance(saved, dict) else "vit_gat"
+    if saved_architecture != architecture:
+        raise ValueError(
+            f"Checkpoint architecture is {saved_architecture!r}, but the requested model is {architecture!r}. "
+            "Train and fine-tune with the same architecture."
+        )
     saved_labels = saved.get("labels") if isinstance(saved, dict) else None
     state = saved
     if "model_state_dict" in state:
@@ -39,6 +46,7 @@ def load_compatible_weights(model, checkpoint, labels, keep_classifier=False):
 def run_epoch(model, loader, optimizer, criterion, device, train):
     model.train(train)
     total_loss = correct = total = 0
+    confusion = None
     context = torch.enable_grad() if train else torch.no_grad()
     with context:
         for frames, keypoints, labels in tqdm(loader, leave=False):
@@ -50,10 +58,25 @@ def run_epoch(model, loader, optimizer, criterion, device, train):
             if train:
                 loss.backward()
                 optimizer.step()
+            predictions = logits.argmax(1)
+            if confusion is None:
+                num_classes = logits.shape[1]
+                confusion = torch.zeros(num_classes, num_classes, dtype=torch.long, device=device)
+            encoded = labels * logits.shape[1] + predictions
+            confusion += torch.bincount(encoded, minlength=logits.shape[1] ** 2).reshape(
+                logits.shape[1], logits.shape[1]
+            )
             total_loss += loss.item() * labels.size(0)
-            correct += (logits.argmax(1) == labels).sum().item()
+            correct += (predictions == labels).sum().item()
             total += labels.size(0)
-    return total_loss / max(total, 1), correct / max(total, 1)
+    macro_f1 = 0.0
+    if confusion is not None:
+        true_positive = confusion.diag().float()
+        precision = true_positive / confusion.sum(dim=0).clamp(min=1)
+        recall = true_positive / confusion.sum(dim=1).clamp(min=1)
+        class_f1 = 2 * precision * recall / (precision + recall).clamp(min=1e-12)
+        macro_f1 = class_f1.mean().item()
+    return total_loss / max(total, 1), correct / max(total, 1), macro_f1
 
 
 def main():
@@ -77,6 +100,12 @@ def main():
     )
 
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--architecture",
+        choices=("vit_gat", "pose_transformer"),
+        default="vit_gat",
+        help="vit_gat preserves the original model; pose_transformer trains a separate keypoint-only baseline",
+    )
     
     # Training hyperparameters
     
@@ -84,6 +113,8 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--backbone-learning-rate", type=float, help="Learning rate for unfrozen ViT blocks; defaults to 10%% of --learning-rate")
     parser.add_argument("--unfreeze-last-vit-blocks", type=int, default=1, help="Number of final ViT transformer blocks to fine-tune")
+    parser.add_argument("--optimizer", choices=("adam", "adamw"), default="adam")
+    parser.add_argument("--weight-decay", type=float, default=0.0)
     args = parser.parse_args()
     if args.early_stopping_patience < 0:
         parser.error("--early-stopping-patience must be zero or greater")
@@ -101,9 +132,14 @@ def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Device:", device)
-    train_data = WLASLDataset(args.frame_dir, args.keypoint_dir, args.split_manifest, "train")
-    val_data = WLASLDataset(args.frame_dir, args.keypoint_dir, args.split_manifest, "validation", train_data.labels)
-    test_data = WLASLDataset(args.frame_dir, args.keypoint_dir, args.split_manifest, "test", train_data.labels)
+    load_frames = args.architecture == "vit_gat"
+    train_data = WLASLDataset(args.frame_dir, args.keypoint_dir, args.split_manifest, "train", load_frames=load_frames)
+    val_data = WLASLDataset(
+        args.frame_dir, args.keypoint_dir, args.split_manifest, "validation", train_data.labels, load_frames
+    )
+    test_data = WLASLDataset(
+        args.frame_dir, args.keypoint_dir, args.split_manifest, "test", train_data.labels, load_frames
+    )
     if not train_data.samples or not val_data.samples or not test_data.samples:
         raise RuntimeError("Train/validation/test split is empty. Check preprocessing and split manifest.")
     train_loader = DataLoader(
@@ -119,31 +155,41 @@ def main():
     if args.unfreeze_last_vit_blocks < 0:
         parser.error("--unfreeze-last-vit-blocks must be zero or greater")
 
-    model = SignLanguageModel(
-        len(train_data.labels),
-        unfreeze_last_vit_blocks=args.unfreeze_last_vit_blocks,
-    ).to(device)
+    if args.architecture == "pose_transformer":
+        model = PoseTransformer(len(train_data.labels)).to(device)
+    else:
+        model = SignLanguageModel(
+            len(train_data.labels),
+            unfreeze_last_vit_blocks=args.unfreeze_last_vit_blocks,
+        ).to(device)
     if args.init_checkpoint:
-        load_compatible_weights(model, args.init_checkpoint, train_data.labels, args.keep_classifier)
+        load_compatible_weights(
+            model, args.init_checkpoint, train_data.labels, args.keep_classifier, args.architecture
+        )
     criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
-    backbone_params = [p for p in model.vit.vit.parameters() if p.requires_grad]
+    backbone_params = []
+    if args.architecture == "vit_gat":
+        backbone_params = [p for p in model.vit.vit.parameters() if p.requires_grad]
     backbone_ids = {id(param) for param in backbone_params}
     other_params = [p for p in model.parameters() if p.requires_grad and id(p) not in backbone_ids]
-    backbone_learning_rate = (
-        args.backbone_learning_rate
-        if args.backbone_learning_rate is not None
-        else args.learning_rate * 0.1
-    )
+    backbone_learning_rate = args.backbone_learning_rate
+    if backbone_learning_rate is None:
+        backbone_learning_rate = args.learning_rate * 0.1
     param_groups = []
     if other_params:
         param_groups.append({"params": other_params, "lr": args.learning_rate})
     if backbone_params:
         param_groups.append({"params": backbone_params, "lr": backbone_learning_rate})
-    optimizer = optim.Adam(param_groups)
-    print(
-        f"Fine-tuning last {model.vit.unfreeze_last_blocks} ViT block(s); "
-        f"other layers lr={args.learning_rate:g}, ViT lr={backbone_learning_rate:g}"
-    )
+    optimizer_class = optim.AdamW if args.optimizer == "adamw" else optim.Adam
+    optimizer = optimizer_class(param_groups, weight_decay=args.weight_decay)
+    if args.architecture == "vit_gat":
+        print(
+            f"Architecture: ViT + GAT; fine-tuning last {model.vit.unfreeze_last_blocks} ViT block(s); "
+            f"other layers lr={args.learning_rate:g}, ViT lr={backbone_learning_rate:g}"
+        )
+    else:
+        print(f"Architecture: pose-only Transformer; lr={args.learning_rate:g}")
+    print(f"Optimizer: {args.optimizer}, weight decay={args.weight_decay:g}")
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
     metrics_path = Path(args.metrics_output) if args.metrics_output else (
         Path("evaluation_results/training") / f"{Path(args.output).stem}_metrics.csv"
@@ -155,13 +201,27 @@ def main():
     epochs_without_loss_improvement = 0
     with metrics_path.open("w", newline="", encoding="utf-8") as metrics_file:
         metrics_writer = csv.writer(metrics_file)
-        metrics_writer.writerow(["epoch", "train_loss", "train_accuracy", "validation_loss", "validation_accuracy"])
+        metrics_writer.writerow([
+            "epoch", "train_loss", "train_accuracy", "train_macro_f1",
+            "validation_loss", "validation_accuracy", "validation_macro_f1",
+        ])
         metrics_file.flush()
         for epoch in range(args.epochs):
-            train_loss, train_accuracy = run_epoch(model, train_loader, optimizer, criterion, device, True)
-            val_loss, val_accuracy = run_epoch(model, val_loader, optimizer, criterion, device, False)
-            print(f"Epoch {epoch+1}/{args.epochs} train loss={train_loss:.4f} acc={train_accuracy:.3f} | validation loss={val_loss:.4f} acc={val_accuracy:.3f}")
-            metrics_writer.writerow([epoch + 1, train_loss, train_accuracy, val_loss, val_accuracy])
+            train_loss, train_accuracy, train_macro_f1 = run_epoch(
+                model, train_loader, optimizer, criterion, device, True
+            )
+            val_loss, val_accuracy, val_macro_f1 = run_epoch(
+                model, val_loader, optimizer, criterion, device, False
+            )
+            print(
+                f"Epoch {epoch+1}/{args.epochs} train loss={train_loss:.4f} acc={train_accuracy:.3f} "
+                f"macro_f1={train_macro_f1:.3f} | validation loss={val_loss:.4f} "
+                f"acc={val_accuracy:.3f} macro_f1={val_macro_f1:.3f}"
+            )
+            metrics_writer.writerow([
+                epoch + 1, train_loss, train_accuracy, train_macro_f1,
+                val_loss, val_accuracy, val_macro_f1,
+            ])
             metrics_file.flush()
             # Accuracy is coarse on a small validation set. If epochs tie on accuracy,
             # prefer the model whose predicted probabilities fit the validation set better.
@@ -171,12 +231,16 @@ def main():
                 torch.save({
                     "model_state_dict": model.state_dict(),
                     "labels": train_data.labels,
+                    "architecture": args.architecture,
                     "validation_accuracy": val_accuracy,
                     "validation_loss": val_loss,
+                    "validation_macro_f1": val_macro_f1,
                     "epoch": epoch + 1,
                     "unfreeze_last_vit_blocks": args.unfreeze_last_vit_blocks,
                     "learning_rate": args.learning_rate,
                     "backbone_learning_rate": backbone_learning_rate,
+                    "optimizer": args.optimizer,
+                    "weight_decay": args.weight_decay,
                     "seed": args.seed,
                 }, args.output)
             if val_loss < best_loss_for_stopping:
@@ -201,8 +265,13 @@ def main():
         f"loss={best['validation_loss']:.4f})"
     )
     model.load_state_dict(best["model_state_dict"])
-    _, final_test_accuracy = run_epoch(model, test_loader, optimizer, criterion, device, False)
-    print(f"Final untouched test accuracy: {final_test_accuracy:.3f}; checkpoint: {args.output}")
+    _, final_test_accuracy, final_test_macro_f1 = run_epoch(
+        model, test_loader, optimizer, criterion, device, False
+    )
+    print(
+        f"Final untouched test accuracy: {final_test_accuracy:.3f}; "
+        f"macro-F1: {final_test_macro_f1:.3f}; checkpoint: {args.output}"
+    )
 
 
 if __name__ == "__main__":

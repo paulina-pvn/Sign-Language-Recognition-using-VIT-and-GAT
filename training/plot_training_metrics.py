@@ -29,6 +29,10 @@ def main():
                  (optional_float(row.get("train_accuracy", "")) for row in rows)]
     val_acc = [100 * value if value is not None else None for value in
                (optional_float(row.get("validation_accuracy", "")) for row in rows)]
+    train_f1 = [100 * value if value is not None else None for value in
+                (optional_float(row.get("train_macro_f1", "")) for row in rows)]
+    val_f1 = [100 * value if value is not None else None for value in
+              (optional_float(row.get("validation_macro_f1", "")) for row in rows)]
     out_dir = Path(args.output_dir) if args.output_dir else csv_path.parent
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = csv_path.stem.removesuffix("_metrics")
@@ -59,6 +63,20 @@ def main():
 
     print(f"Accuracy plot: {acc_path}")
     print(f"Loss plot: {loss_path}")
+
+    if any(value is not None for value in train_f1 + val_f1):
+        fig, ax = plt.subplots(figsize=(8, 5))
+        ax.plot(epochs, train_f1, marker="o", label="Entraînement")
+        ax.plot(epochs, val_f1, marker="o", label="Validation")
+        ax.set(title="Macro-F1 par epoch", xlabel="Epoch", ylabel="Macro-F1 (%)", ylim=(0, 100))
+        ax.set_xticks(epochs)
+        ax.grid(True, alpha=0.3)
+        ax.legend()
+        fig.tight_layout()
+        f1_path = out_dir / f"{stem}_macro_f1.png"
+        fig.savefig(f1_path, dpi=160)
+        plt.close(fig)
+        print(f"Macro-F1 plot: {f1_path}")
 
 
 if __name__ == "__main__":

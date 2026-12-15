@@ -6,6 +6,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from models.fusion_model import SignLanguageModel
+from models.pose_transformer import PoseTransformer
 from training.dataset_loader import WLASLDataset
 
 
@@ -37,6 +38,8 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     labels = checkpoint["labels"]
+    architecture = checkpoint.get("architecture", "vit_gat")
+    load_frames = architecture == "vit_gat"
 
     datasets = {
         split: WLASLDataset(
@@ -45,6 +48,7 @@ def main():
             args.split_manifest,
             split,
             labels,
+            load_frames,
         )
         for split in ("train", "validation", "test")
     }
@@ -53,14 +57,19 @@ def main():
     if datasets["train"].labels != labels:
         raise ValueError("Checkpoint labels do not match the dataset split manifest.")
 
-    model = SignLanguageModel(
-        len(labels),
-        unfreeze_last_vit_blocks=checkpoint.get("unfreeze_last_vit_blocks", 0),
-    ).to(device)
+    if architecture == "pose_transformer":
+        model = PoseTransformer(len(labels)).to(device)
+    elif architecture == "vit_gat":
+        model = SignLanguageModel(
+            len(labels),
+            unfreeze_last_vit_blocks=checkpoint.get("unfreeze_last_vit_blocks", 0),
+        ).to(device)
+    else:
+        raise ValueError(f"Unsupported checkpoint architecture: {architecture}")
     model.load_state_dict(checkpoint["model_state_dict"])
     criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
 
-    print("\nViT + GAT — évaluation du checkpoint LSF")
+    print(f"\n{architecture} — évaluation du checkpoint")
     print(f"Checkpoint : {args.checkpoint}")
     print(f"Époque retenue : {checkpoint.get('epoch', 'inconnue')} / 25")
     print(f"Signes : {len(labels)} | Appareil : {device}\n")

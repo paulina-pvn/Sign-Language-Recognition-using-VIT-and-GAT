@@ -151,6 +151,32 @@ The split tool keeps at least one training clip per class. Classes with only one
 
 The WLASL checkpoint initializes compatible ViT/GAT weights; the LSF classifier is newly initialized because its output labels differ. The ViT image backbone starts from ImageNet-pretrained `timm` weights (`pretrained=True`). By default, the final ViT transformer block and final normalization layer are fine-tuned, using a learning rate one tenth that of the other layers. Increase `--unfreeze-last-vit-blocks` only if you have enough data and compute; full-backbone fine-tuning is likely to overfit this small LSF dataset.
 
+### Experimental pose-only Transformer
+
+The repository also includes a lightweight encoder-only Transformer baseline that classifies the existing MediaPipe hand-keypoint sequences without loading RGB frames or using the ViT/GAT branches. It is inspired by the keypoint-Transformer approach in Woods and Rana (2023), but it is **not a reproduction** of that paper: this project currently has one 21-point hand representation per frame, while the paper used WLASL-alt, OpenPose body-and-hand keypoints, and signer-size normalization. Keep the official split and seed fixed when comparing this model with `vit_gat`.
+
+```bash
+python -m training.train \
+  --architecture pose_transformer \
+  --frame-dir dataset/WLASL/frame_cache50 \
+  --keypoint-dir dataset/WLASL/keypoints50 \
+  --split-manifest dataset/WLASL/wlasl50_official_split.json \
+  --epochs 25 \
+  --early-stopping-patience 5 \
+  --seed 42 \
+  --optimizer adamw \
+  --weight-decay 1e-4 \
+  --output weights/wlasl50_pose_transformer_seed42.pth
+```
+
+This command uses the existing frame and keypoint caches; the pose-only model skips loading frame tensors during training. Training logs include top-1 accuracy and macro-F1 for training and validation. The plotting command also writes a macro-F1 graph when these columns are present:
+
+```bash
+python training/plot_training_metrics.py evaluation_results/training/wlasl50_pose_transformer_seed42_metrics.csv
+```
+
+For LSF fine-tuning, use a pose-Transformer WLASL checkpoint and the same `--architecture pose_transformer` option with the LSF cache and split. A ViT+GAT checkpoint cannot initialize this different architecture. Do not compare the published accuracy directly with this experiment unless the dataset version, keypoint representation, class count, and split protocol match.
+
 ---
 
 ## 📦 Project Structure

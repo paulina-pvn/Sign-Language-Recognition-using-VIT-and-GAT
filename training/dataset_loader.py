@@ -7,10 +7,11 @@ from torch.utils.data import Dataset
 
 class WLASLDataset(Dataset):
 
-    def __init__(self, frame_dir, keypoint_dir, manifest=None, split=None, labels=None):
+    def __init__(self, frame_dir, keypoint_dir, manifest=None, split=None, labels=None, load_frames=True):
 
         self.frame_dir = frame_dir
         self.keypoint_dir = keypoint_dir
+        self.load_frames = load_frames
 
         if manifest:
             with open(manifest, encoding="utf-8") as handle:
@@ -66,33 +67,21 @@ class WLASLDataset(Dataset):
 
         frame_path, kp_path, label = self.samples[idx]
 
-        # -------- LOAD CACHED FRAMES --------
-        frames = torch.load(frame_path, map_location="cpu", weights_only=True)
-
-        num_frames = frames.shape[0]
         target_frames = 8
 
-        # Temporal sampling across video
-        if num_frames >= target_frames:
+        # Pose-only experiments do not need to load the cached RGB frame tensors.
+        if self.load_frames:
+            frames = torch.load(frame_path, map_location="cpu", weights_only=True)
+            num_frames = frames.shape[0]
 
-            indices = np.linspace(
-                0,
-                num_frames - 1,
-                target_frames
-            ).astype(int)
-
-            frames = frames[indices]
-
+            if num_frames >= target_frames:
+                indices = np.linspace(0, num_frames - 1, target_frames).astype(int)
+                frames = frames[indices]
+            else:
+                pad = frames[-1:].repeat(target_frames - num_frames, 1, 1, 1)
+                frames = torch.cat([frames, pad], dim=0)
         else:
-
-            pad = frames[-1:].repeat(
-                target_frames - num_frames,
-                1,
-                1,
-                1
-            )
-
-            frames = torch.cat([frames, pad], dim=0)
+            frames = torch.empty(0, dtype=torch.float32)
 
 
         # -------- LOAD KEYPOINTS --------
