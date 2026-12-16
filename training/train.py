@@ -102,7 +102,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--architecture",
-        choices=("vit_gat", "pose_transformer"),
+        choices=("vit_gat", "pose_transformer", "pose_transformer_bodyhands"),
         default="vit_gat",
         help="vit_gat preserves the original model; pose_transformer trains a separate keypoint-only baseline",
     )
@@ -115,6 +115,11 @@ def main():
     parser.add_argument("--unfreeze-last-vit-blocks", type=int, default=1, help="Number of final ViT transformer blocks to fine-tune")
     parser.add_argument("--optimizer", choices=("adam", "adamw"), default="adam")
     parser.add_argument("--weight-decay", type=float, default=0.0)
+    parser.add_argument(
+        "--skip-test",
+        action="store_true",
+        help="Do not evaluate the held-out test split during hyperparameter trials",
+    )
     args = parser.parse_args()
     if args.early_stopping_patience < 0:
         parser.error("--early-stopping-patience must be zero or greater")
@@ -155,7 +160,9 @@ def main():
     if args.unfreeze_last_vit_blocks < 0:
         parser.error("--unfreeze-last-vit-blocks must be zero or greater")
 
-    if args.architecture == "pose_transformer":
+    if args.architecture == "pose_transformer_bodyhands":
+        model = PoseTransformer(len(train_data.labels), num_landmarks=57, coordinate_dims=2).to(device)
+    elif args.architecture == "pose_transformer":
         model = PoseTransformer(len(train_data.labels)).to(device)
     else:
         model = SignLanguageModel(
@@ -264,14 +271,17 @@ def main():
         f"(validation acc={best['validation_accuracy']:.3f}, "
         f"loss={best['validation_loss']:.4f})"
     )
-    model.load_state_dict(best["model_state_dict"])
-    _, final_test_accuracy, final_test_macro_f1 = run_epoch(
-        model, test_loader, optimizer, criterion, device, False
-    )
-    print(
-        f"Final untouched test accuracy: {final_test_accuracy:.3f}; "
-        f"macro-F1: {final_test_macro_f1:.3f}; checkpoint: {args.output}"
-    )
+    if args.skip_test:
+        print(f"Test split not evaluated (hyperparameter trial); checkpoint: {args.output}")
+    else:
+        model.load_state_dict(best["model_state_dict"])
+        _, final_test_accuracy, final_test_macro_f1 = run_epoch(
+            model, test_loader, optimizer, criterion, device, False
+        )
+        print(
+            f"Final untouched test accuracy: {final_test_accuracy:.3f}; "
+            f"macro-F1: {final_test_macro_f1:.3f}; checkpoint: {args.output}"
+        )
 
 
 if __name__ == "__main__":

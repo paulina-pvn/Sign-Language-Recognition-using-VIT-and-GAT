@@ -206,3 +206,24 @@ Sign-Language-Recognition/
 - Mobile/web deployment
 - Edge optimization for low-latency inference
 ---
+
+## Body-and-hands keypoint experiment
+
+An additional MediaPipe extraction adapts the 2023 paper's body-and-hands input to WLASL50: 15 upper-body/face pose landmarks plus 21 landmarks for each hand (57 points, x/y). It applies a per-video normalization inspired by the paper (mean shoulder width, shoulder-to-nose vertical scale, and nose origin). The body landmark mapping and detector differ from OpenPose, so this is an adaptation, not a replication. It uses the official split and existing frame cache only to match video IDs; the pose model skips loading RGB tensors during training.
+
+```bash
+python preprocessing/extract_body_hand_keypoints.py \
+  --video-dir dataset/WLASL/wlasl50 \
+  --output-dir dataset/WLASL/keypoints_bodyhands50 \
+  --pose-model ../Medisign-Assist/models/mediapipe/pose_landmarker_lite.task \
+  --frames-per-video 8
+python -m training.train \
+  --architecture pose_transformer_bodyhands \
+  --frame-dir dataset/WLASL/frame_cache50 \
+  --keypoint-dir dataset/WLASL/keypoints_bodyhands50 \
+  --split-manifest dataset/WLASL/wlasl50_official_split.json \
+  --epochs 25 --early-stopping-patience 5 --seed 42 \\
+  --output weights/wlasl50_bodyhands_transformer_seed42.pth
+```
+
+This body-and-hands experiment reached 59.9% validation accuracy and 59.5% untouched test accuracy (66/111 clips), compared with 44.2% validation / 44.1% test for the hand-only Transformer and 36.6% / 39.6% for ViT+GAT. These are results on the project's original WLASL subset and split, not a direct replication of the paper's WLASL-alt/OpenPose experiment.

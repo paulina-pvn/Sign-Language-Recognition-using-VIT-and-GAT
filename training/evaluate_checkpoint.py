@@ -57,7 +57,9 @@ def main():
     if datasets["train"].labels != labels:
         raise ValueError("Checkpoint labels do not match the dataset split manifest.")
 
-    if architecture == "pose_transformer":
+    if architecture == "pose_transformer_bodyhands":
+        model = PoseTransformer(len(labels), num_landmarks=57, coordinate_dims=2).to(device)
+    elif architecture == "pose_transformer":
         model = PoseTransformer(len(labels)).to(device)
     elif architecture == "vit_gat":
         model = SignLanguageModel(

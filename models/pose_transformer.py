@@ -5,12 +5,11 @@ import torch.nn as nn
 
 
 class PoseTransformer(nn.Module):
-    """Classify a sign from a sequence of MediaPipe hand-keypoint frames.
+    """Classify a sign from a sequence of MediaPipe keypoint frames.
 
-    The current cache contains 21 MediaPipe hand landmarks with x/y/z
-    coordinates per frame. This is a project-specific pose-only baseline; it
-    does not reproduce the WLASL-alt/OpenPose preprocessing used by Woods and
-    Rana (2023).
+    Configure for either 21 hand landmarks (x/y/z) or 57 body-and-hand points
+    (x/y). Both are project-specific MediaPipe adaptations, not reproductions
+    of the WLASL-alt/OpenPose pipeline in Woods and Rana (2023).
     """
 
     def __init__(
@@ -51,7 +50,7 @@ class PoseTransformer(nn.Module):
         nn.init.trunc_normal_(self.position_embedding, std=0.02)
 
     def forward(self, _frames, keypoints):
-        # keypoints: [batch, time, 21 landmarks, 3 coordinates]
+        # keypoints: [batch, time, landmarks, coordinate_dims]
         batch, time, landmarks, dims = keypoints.shape
         if landmarks != self.num_landmarks or dims != self.coordinate_dims:
             raise ValueError(
