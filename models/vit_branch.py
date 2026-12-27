@@ -5,14 +5,14 @@ import timm
 
 class ViTBranch(nn.Module):
 
-    def __init__(self, unfreeze_last_blocks=1):
+    def __init__(self, unfreeze_last_blocks=1, pretrained=True):
 
         super().__init__()
 
         # Load pretrained ViT
         self.vit = timm.create_model(
             "vit_base_patch16_224",
-            pretrained=True
+            pretrained=pretrained
         )
 
         # Start from ImageNet-pretrained features, then fine-tune only the

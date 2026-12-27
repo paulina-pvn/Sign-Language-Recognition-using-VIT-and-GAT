@@ -1,12 +1,12 @@
-torch>=2.2.0
-torchvision>=0.17.0
+torch==2.15.0
+torchvision==0.29.2
 transformers>=4.40.0
 timm>=0.9.16
 
 opencv-python>=4.9.0
 mediapipe>=0.10.11
 
-torch-geometric>=2.5.3
+torch-geometric==2.8.1
 
 albumentations>=1.4.4
 numpy>=1.24.4

@@ -1,17 +1,20 @@
 import torch
 import torch.nn as nn
 
-from models.vit_branch import ViTBranch
-from models.gat_branch import GATBranch
+from .vit_branch import ViTBranch
+from .gat_branch import GATBranch
 
 
 class SignLanguageModel(nn.Module):
 
-    def __init__(self, num_classes, unfreeze_last_vit_blocks=1):
+    def __init__(self, num_classes, unfreeze_last_vit_blocks=1, pretrained=True):
 
         super().__init__()
 
-        self.vit = ViTBranch(unfreeze_last_blocks=unfreeze_last_vit_blocks)
+        self.vit = ViTBranch(
+            unfreeze_last_blocks=unfreeze_last_vit_blocks,
+            pretrained=pretrained,
+        )
         self.gat = GATBranch()
 
         self.gat_proj = nn.Linear(128, 512)
